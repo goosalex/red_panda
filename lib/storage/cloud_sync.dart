@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -7,15 +8,16 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import 'note_store.dart';
 
-/// iCloud sync: mirrors the notes, voice recordings, categories and the
-/// bamboo stash between the App Group container and Red Panda's own iCloud
+/// iCloud sync: mirrors the notes, voice recordings, categories, the
+/// bamboo stash and the morning tidy-up choice between the App Group container and Red Panda's own iCloud
 /// Drive folder (hidden from the Files app). iCloud moves the files between
 /// devices; this decides, file by file, which side is newer.
 ///
 /// Three-way: `.cloud_sync.json` remembers each file as it was after the last
 /// sync, so a file missing on one side is either new on the other (copy it)
 /// or deleted here (delete it there too). Edited on both sides: the newer one
-/// wins. Settings stay per device.
+/// wins. Settings stay per device, except the tidy-up choice
+/// (shared_settings.json).
 class CloudSync {
   CloudSync(this.local, this.remote);
 
@@ -30,7 +32,10 @@ class CloudSync {
       (path.startsWith('notes/') && path.endsWith('.json')) ||
       (path.startsWith('audio/') && !path.endsWith('.tmp')) ||
       path == 'categories.json' ||
-      path == 'panda_state.json';
+      path == 'panda_state.json' ||
+      path == sharedSettings;
+
+  static const sharedSettings = 'shared_settings.json';
 
   Future<SyncReport> run() async {
     final base = await _readBase();
@@ -52,6 +57,7 @@ class CloudSync {
       if (r != null && r.pending) {
         // Still downloading: decide on the next run.
         report.pending++;
+        report.pendingPaths.add(p);
         if (base[p] != null) next[p] = base[p]!;
         continue;
       }
@@ -74,7 +80,10 @@ class CloudSync {
         }
       } else if (l != null) {
         if (b == l.sig) {
-          await _delete(local, p); // Deleted on another device.
+          // Deleted on another device. A ticked item keeps its tick here too.
+          final tick = await _tickOf(local, p);
+          if (tick != null) report.retiredHere.add(tick);
+          await _delete(local, p);
           report.deletedHere.add(p);
         } else {
           await _copy(local, remote, p);
@@ -144,6 +153,19 @@ class CloudSync {
     await dst.setLastModified(await src.lastModified());
   }
 
+  /// (id, doneAt) of the ticked note at [p], or null.
+  Future<(String, DateTime)?> _tickOf(Directory root, String p) async {
+    if (!p.startsWith('notes/')) return null;
+    try {
+      final j = jsonDecode(await File('${root.path}/$p').readAsString()) as Map<String, dynamic>;
+      final done = DateTime.tryParse((j['doneAt'] as String?) ?? '');
+      final id = j['id'];
+      return done == null || id is! String ? null : (id, done);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _delete(Directory root, String p) async {
     final f = File('${root.path}/$p');
     if (await f.exists()) await f.delete();
@@ -197,6 +219,12 @@ class SyncReport {
   final deletedThere = <String>[];
   int pending = 0;
 
+  /// Files iCloud hasn't downloaded yet.
+  final pendingPaths = <String>[];
+
+  /// Ticked notes another device deleted: (id, doneAt).
+  final retiredHere = <(String, DateTime)>[];
+
   /// Whether the app has to reload what it shows.
   bool get changedHere => downloaded.isNotEmpty || deletedHere.isNotEmpty;
 
@@ -224,6 +252,17 @@ class CloudStatus {
       };
 }
 
+/// Result of [CloudSyncController.settle].
+class Settled {
+  const Settled({required this.trusted, required this.changed});
+
+  /// The synced tidy-up choice here is the latest this device can know.
+  final bool trusted;
+
+  /// Notes on this device changed.
+  final bool changed;
+}
+
 /// Runs [CloudSync] when asked (start, resume, after edits, iCloud changes),
 /// one run at a time, and publishes [status].
 class CloudSyncController {
@@ -238,6 +277,10 @@ class CloudSyncController {
 
   bool _running = false;
   bool _again = false;
+  Completer<void>? _idle;
+
+  /// Files still downloading after the last run.
+  List<String> _pending = const [];
 
   /// Syncs if [enabled]; returns whether notes on this device changed.
   Future<bool> run({required bool enabled}) async {
@@ -254,6 +297,7 @@ class CloudSyncController {
       return false;
     }
     _running = true;
+    _idle = Completer<void>();
     var changed = false;
     try {
       do {
@@ -261,11 +305,15 @@ class CloudSyncController {
         final path = await _locate();
         if (path == null) {
           status.value = const CloudStatus(CloudState.unavailable);
+          _pending = const [];
           break;
         }
         if (status.value.state != CloudState.synced) status.value = const CloudStatus(CloudState.syncing);
         final report = await CloudSync(store.root, Directory(path)).run();
+        // Ticked items another device deleted keep their ticks here too.
+        await store.retireTicks(report.retiredHere);
         changed |= report.changedHere;
+        _pending = report.pendingPaths;
         status.value = CloudStatus(CloudState.synced, at: DateTime.now(), pending: report.pending);
       } while (_again);
     } catch (e) {
@@ -273,8 +321,30 @@ class CloudSyncController {
       status.value = CloudStatus(CloudState.failed, at: DateTime.now());
     } finally {
       _running = false;
+      _idle?.complete();
+      _idle = null;
     }
     return changed;
+  }
+
+  /// Runs a full sync now (after any run already going) and says whether
+  /// this device can trust its copy of the synced tidy-up choice.
+  Future<Settled> settle({required bool enabled}) async {
+    if (!enabled) {
+      await run(enabled: false);
+      return const Settled(trusted: true, changed: false);
+    }
+    while (_idle != null) {
+      await _idle!.future;
+    }
+    final changed = await run(enabled: true);
+    final trusted = switch (status.value.state) {
+      // Signed out of iCloud: no other device syncs with this one.
+      CloudState.unavailable || CloudState.off => true,
+      CloudState.synced => !_pending.contains(CloudSync.sharedSettings),
+      CloudState.syncing || CloudState.failed => false,
+    };
+    return Settled(trusted: trusted, changed: changed);
   }
 
   /// Folder in the iCloud container (null when signed out of iCloud or

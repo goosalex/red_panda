@@ -48,7 +48,8 @@ Runner and RedPandaControls targets > Signing & Capabilities, and pick the team.
 ## Data files (App Group container)
 
 `notes/<id>.json` (schema shared with `ios/Shared/NoteStore.swift`), `categories.json`,
-`settings.json`, `panda_state.json` (bamboo).
+`settings.json` (per device), `shared_settings.json` (morning tidy-up choice, synced),
+`panda_state.json` (bamboo, and `retiredTicks`: ticks of deleted items, so deleting keeps the score).
 
 ## Rive mascot contract (v0.1, unused since v0.2's panda stage)
 

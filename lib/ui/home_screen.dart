@@ -7,7 +7,9 @@ import '../gamification/bamboo.dart';
 import '../l10n/l10n.dart';
 import '../l10n/labels.dart';
 import '../gamification/progress.dart';
+import '../gamification/tick_log.dart';
 import '../logic/note_order.dart';
+import '../logic/tidy_up.dart';
 import '../models/app_settings.dart';
 import '../models/category.dart';
 import '../models/note.dart';
@@ -30,6 +32,7 @@ import 'note_editor.dart';
 import 'note_tile.dart';
 import 'panda/panda_stage.dart';
 import 'settings_screen.dart';
+import 'tidy_sheet.dart';
 import 'walkthrough.dart';
 import '../platform/clock.dart';
 
@@ -51,6 +54,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   List<Category> _categories = const [];
   AppSettings _settings = const AppSettings();
   BambooWallet _wallet = const BambooWallet();
+  TickLog _ticks = const TickLog();
 
   String? _filterId;
   bool _basketOnly = false;
@@ -70,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _recordBusy = false;
   Timer? _ticker;
 
-  Progress get _progress => Progress.from(_notes);
+  Progress get _progress => Progress.from(_notes, retired: _ticks);
   List<Note> get _open => _notes.where((n) => !n.isDone).toList();
 
   @override
@@ -83,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _syncRecording();
     _reload(greet: true).then((_) {
       _checkCompose();
-      _cloudSync();
+      _openSync();
     });
     Transcripts.transcribePending();
   }
@@ -106,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Notes captured from the Lock Screen land on disk while we are away.
     if (state == AppLifecycleState.resumed) {
-      _reload(greet: true).then((_) => _cloudSync());
+      _reload(greet: true).then((_) => _openSync());
       _checkCompose();
       _syncRecording();
       Transcripts.transcribePending();
@@ -119,6 +123,60 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _cloudSync() async {
     final changed = await _cloud.run(enabled: _settings.icloudSync);
     if (changed && mounted) await _reload();
+  }
+
+  bool _tidying = false;
+
+  /// On opening: sync, then the morning tidy-up. Clears only once this
+  /// device is sure it has the latest synced choice, so switching the
+  /// tidy-up off on one device is never overtaken by another.
+  Future<void> _openSync() async {
+    if (_tidying) return;
+    _tidying = true;
+    try {
+      var s = _settings;
+      if (s.tidyIntro == null) {
+        final prior = await widget.store.hasPriorUse();
+        s = s.copyWith(tidyIntro: prior ? TidyIntro.ask : TidyIntro.none, tidySince: clockNow());
+        await widget.store.saveSettings(s);
+        if (mounted) setState(() => _settings = s);
+      }
+      final settled = await _cloud.settle(enabled: s.icloudSync);
+      if (!mounted) return;
+      if (settled.changed) await _reload();
+      if (!settled.trusted || !mounted) return; // Try again next time.
+      final now = clockNow();
+      final action = decideTidy(
+        shared: await widget.store.loadTidySetting(),
+        intro: s.tidyIntro!,
+        localSince: s.tidySince,
+        notes: _notes,
+        now: now,
+      );
+      if (!mounted) return;
+      switch (action) {
+        case TidyAction.none:
+          break;
+        case TidyAction.clear:
+          await _tidyUp(now);
+        case TidyAction.ask:
+          final yes = await showTidySheet(context);
+          if (yes == null) break; // Dismissed: ask again next time.
+          await widget.store.saveTidySetting(TidySetting(on: yes, decidedAt: clockNow()));
+          if (yes) await _tidyUp(clockNow());
+          _cloudSoon();
+      }
+    } finally {
+      _tidying = false;
+    }
+  }
+
+  /// Deletes ticked items from before today, keeping their ticks.
+  Future<void> _tidyUp(DateTime now) async {
+    final old = ticksToClear(_notes, now);
+    if (old.isEmpty) return;
+    await widget.store.deleteTicked(old);
+    await _reload();
   }
 
   /// After a local edit: sync once the burst of writes is over.
@@ -136,6 +194,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       store.loadCategories(),
       store.loadSettings(),
       store.loadWallet(),
+      store.loadTickLog(),
     ]);
     if (!mounted) return;
     final notes = results[0] as List<Note>;
@@ -145,6 +204,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _categories = categories;
       _settings = results[2] as AppSettings;
       _wallet = results[3] as BambooWallet;
+      _ticks = results[4] as TickLog;
       if (_filterId != null && !categories.any((c) => c.id == _filterId)) _filterId = null;
     });
     _updateMood();
@@ -431,6 +491,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _delete(Note n) async {
+    // A ticked item keeps its tick in the score (streak, XP).
+    if (n.isDone) await widget.store.retireTicks([(n.id, n.doneAt!)]);
+    _ticks = await widget.store.loadTickLog();
     setState(() => _notes = _notes.where((x) => x.id != n.id).toList());
     await widget.store.delete(n, keepAudio: true);
     var undone = false;
@@ -446,6 +509,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         onPressed: () async {
           undone = true;
           await widget.store.save(n);
+          if (n.isDone) await widget.store.restoreTick(n.id);
           await _reload();
         },
       ),

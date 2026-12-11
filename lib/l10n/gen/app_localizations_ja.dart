@@ -473,7 +473,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCloudNote =>
-      'メモ、ボイスメモ、カテゴリ、竹は、同じAppleアカウントでサインインしているすべてのiPhoneとiPadにiCloud Drive経由で同期されます。設定は各デバイスに残ります。';
+      'メモ、ボイスメモ、カテゴリ、竹は、同じAppleアカウントでサインインしているすべてのiPhoneとiPadにiCloud Drive経由で同期されます。設定は各デバイスに残ります（朝のおかたづけを除く）。';
+
+  @override
+  String get settingsTidy => '朝のおかたづけ';
+
+  @override
+  String get settingsTidyNote =>
+      'Red Panda を開くと、昨日までにチェックした項目を片づけます。連続記録、XP、竹はそのままです。iCloud 同期がオンなら、この設定はすべてのデバイスに適用されます。';
+
+  @override
+  String get tidyTitle => '朝のおかたづけ';
+
+  @override
+  String get tidyIntro =>
+      'これからは毎朝、チェック済みの項目をほうきで片づけて、リストを毎日すっきり始められます。連続記録、XP、竹はそのままです。昨日までにチェックした項目を今すぐ片づけますか？';
+
+  @override
+  String get tidyAllDevices => '設定からいつでも変更できます。iCloud 同期がオンなら、すべてのデバイスに適用されます。';
+
+  @override
+  String get tidyYes => 'はい、片づける';
+
+  @override
+  String get tidyNo => '今はしない';
+
+  @override
+  String get tidyPandaLabel => 'ほうきを持ったレッサーパンダ';
 
   @override
   String get settingsOn => 'オン';

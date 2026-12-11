@@ -6,7 +6,7 @@ lang: ja
 
 # プライバシーポリシー
 
-*最終更新日：2026年11月12日*
+*最終更新日：2026年12月11日*
 
 Red Panda は Mas Datos GmbH による iPhone・iPad 用の ToDo とメモのアプリです。ソースコードは
 [github.com/goosalex/red_panda](https://github.com/goosalex/red_panda) で公開されているため、
@@ -27,7 +27,7 @@ Red Panda を削除すると、これらも削除されます。
 
 iCloud 同期をオンにすると、メモ、音声録音、カテゴリ、竹があなた自身の iCloud Drive の、あなただけが読める
 フォルダにコピーされます。Apple は [iCloud 利用規約](https://www.apple.com/legal/internet-services/icloud/)
-に従って保存します。私たちはあなたの iCloud にアクセスできません。位置情報と設定は同期されません。
+に従って保存します。私たちはあなたの iCloud にアクセスできません。位置情報は同期されません。設定のうち同期されるのは、毎朝チェック済みの項目を片づけるかどうかの選択だけで、すべてのデバイスで同じになります。
 
 ## 位置情報：お出かけかごのためだけ
 

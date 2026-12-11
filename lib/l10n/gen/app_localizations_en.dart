@@ -494,7 +494,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCloudNote =>
-      'Notes, voice notes, categories and bamboo sync through your iCloud Drive to every iPhone and iPad signed in to the same Apple Account. Settings stay on each device.';
+      'Notes, voice notes, categories and bamboo sync through your iCloud Drive to every iPhone and iPad signed in to the same Apple Account. Settings stay on each device, except the morning tidy-up.';
+
+  @override
+  String get settingsTidy => 'Morning tidy-up';
+
+  @override
+  String get settingsTidyNote =>
+      'When Red Panda opens, ticked items from before today are cleared away. Your streak, XP and bamboo stay. With iCloud sync, the choice applies to all your devices.';
+
+  @override
+  String get tidyTitle => 'Morning tidy-up';
+
+  @override
+  String get tidyIntro =>
+      'From now on I can sweep away ticked items every morning, so your list starts fresh each day. Your streak, XP and bamboo stay. Shall I clear the ticked items from before today now?';
+
+  @override
+  String get tidyAllDevices =>
+      'You can change this any time in Settings. With iCloud sync, it applies to all your devices.';
+
+  @override
+  String get tidyYes => 'Yes, tidy up';
+
+  @override
+  String get tidyNo => 'Not now';
+
+  @override
+  String get tidyPandaLabel => 'Red panda with a broom';
 
   @override
   String get settingsOn => 'On';

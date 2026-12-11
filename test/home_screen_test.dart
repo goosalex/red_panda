@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:red_panda/logic/tidy_up.dart';
 import 'package:red_panda/models/category.dart';
 import 'package:red_panda/models/note.dart';
 import 'package:red_panda/storage/note_store.dart';
@@ -125,5 +126,75 @@ void main() {
     await settle(tester);
     expect(find.text('Undo'), findsNothing);
     expect(await notes(tester), isEmpty, reason: 'not undone: deleted for good');
+  });
+
+  group('morning tidy-up', () {
+    final yesterday = DateTime.now().subtract(const Duration(days: 1));
+
+    Future<Note> ticked(WidgetTester tester, String text, DateTime at) async {
+      final n = await add(tester, text);
+      final done = n.copyWith(doneAt: at);
+      await tester.runAsync(() => store.save(done));
+      return done;
+    }
+
+    testWidgets('used before: the panda with the broom asks, yes clears and keeps the streak', (tester) async {
+      await ticked(tester, 'old chore', yesterday);
+      await ticked(tester, 'fresh chore', DateTime.now());
+      await pumpHome(tester);
+
+      expect(find.text('Morning tidy-up'), findsOneWidget);
+      expect(find.bySemanticsLabel('Red panda with a broom'), findsOneWidget);
+      await tester.tap(find.text('Yes, tidy up'));
+      await settle(tester);
+
+      expect((await notes(tester)).map((n) => n.text), ['fresh chore']);
+      expect((await tester.runAsync(store.loadTidySetting))!.on, isTrue);
+      final log = (await tester.runAsync(store.loadTickLog))!;
+      expect(log.ids.values.expand((x) => x).length, 1, reason: "yesterday's tick is kept");
+    });
+
+    testWidgets('used before: not now clears nothing and is remembered', (tester) async {
+      await ticked(tester, 'old chore', yesterday);
+      await pumpHome(tester);
+      await tester.tap(find.text('Not now'));
+      await settle(tester);
+      expect((await notes(tester)).single.text, 'old chore');
+      expect((await tester.runAsync(store.loadTidySetting))!.on, isFalse);
+    });
+
+    testWidgets('switched off on another device: nothing is cleared, nothing asked', (tester) async {
+      await ticked(tester, 'old chore', yesterday);
+      await tester.runAsync(() => store.saveTidySetting(TidySetting(on: false, decidedAt: DateTime.now())));
+      await pumpHome(tester);
+      expect(find.text('Yes, tidy up'), findsNothing);
+      expect((await notes(tester)).single.text, 'old chore');
+    });
+
+    testWidgets('switched on: clears silently, no Undo', (tester) async {
+      await ticked(tester, 'old chore', yesterday);
+      await add(tester, 'open chore');
+      await tester.runAsync(() => store.saveTidySetting(TidySetting(on: true, decidedAt: DateTime.now())));
+      await pumpHome(tester);
+      expect(find.text('Yes, tidy up'), findsNothing);
+      expect(find.text('Undo'), findsNothing);
+      expect((await notes(tester)).single.text, 'open chore');
+    });
+
+    testWidgets('deleting a ticked item by hand keeps its tick; undo takes it back', (tester) async {
+      await ticked(tester, 'done today', DateTime.now());
+      await pumpHome(tester);
+      expect(find.text('✓ 1 today'), findsOneWidget);
+
+      await tester.drag(find.text('done today'), const Offset(-600, 0));
+      await settle(tester);
+      expect(find.text('✓ 1 today'), findsOneWidget, reason: 'the score stays');
+      expect((await tester.runAsync(store.loadTickLog))!.isEmpty, isFalse);
+
+      await tester.tap(find.text('Undo'));
+      await settle(tester);
+      expect((await tester.runAsync(store.loadTickLog))!.isEmpty, isTrue);
+      expect(find.text('✓ 1 today'), findsOneWidget);
+    });
   });
 }
