@@ -28,7 +28,6 @@ app en tu dispositivo. Si borras Red Panda, se borran.
 Si activas la sincronización con iCloud, tus notas, grabaciones de voz, categorías y el bambú se copian a
 tu propio iCloud Drive, en una carpeta que solo tú puedes leer. Apple los guarda según los
 [términos de iCloud](https://www.apple.com/legal/internet-services/icloud/). No tenemos acceso a tu iCloud.
-Tu ubicación nunca se sincroniza.
 
 ## Ubicación: solo para la canasta de salida
 

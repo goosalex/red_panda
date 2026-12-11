@@ -27,7 +27,7 @@ Red Panda を削除すると、これらも削除されます。
 
 iCloud 同期をオンにすると、メモ、音声録音、カテゴリ、竹があなた自身の iCloud Drive の、あなただけが読める
 フォルダにコピーされます。Apple は [iCloud 利用規約](https://www.apple.com/legal/internet-services/icloud/)
-に従って保存します。私たちはあなたの iCloud にアクセスできません。位置情報は同期されません。
+に従って保存します。私たちはあなたの iCloud にアクセスできません。
 
 ## 位置情報：お出かけかごのためだけ
 

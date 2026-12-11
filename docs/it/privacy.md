@@ -28,7 +28,7 @@ spazio dell'app sul tuo dispositivo. Se elimini Red Panda, vengono eliminati.
 Se attivi la sincronizzazione iCloud, note, registrazioni vocali, categorie e bambù vengono copiati nel tuo
 iCloud Drive, in una cartella che solo tu puoi leggere. Apple li conserva secondo i
 [termini di iCloud](https://www.apple.com/legal/internet-services/icloud/). Non abbiamo accesso al tuo
-iCloud. La tua posizione non viene mai sincronizzata.
+iCloud.
 
 ## Posizione: solo per il cestino da portare
 
