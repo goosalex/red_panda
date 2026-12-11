@@ -1,3 +1,5 @@
+import '../logic/tidy_up.dart';
+
 /// What a left-to-right swipe does on an open item. On ticked-off items the
 /// swipe always undoes the check.
 enum SwipeAction {
@@ -38,6 +40,8 @@ class AppSettings {
     this.leaveOnPlace = true,
     this.leaveOnWifi = true,
     this.icloudSync = true,
+    this.tidyIntro,
+    this.tidySince,
   });
 
   final SwipeAction swipeAction;
@@ -56,6 +60,14 @@ class AppSettings {
   /// stays on the device).
   final bool icloudSync;
 
+  /// Morning tidy-up, first run on this device: null until Red Panda decided
+  /// whether this device was in use before the tidy-up existed. The on/off
+  /// choice itself is synced (shared_settings.json, see logic/tidy_up.dart).
+  final TidyIntro? tidyIntro;
+
+  /// When this device first saw the tidy-up.
+  final DateTime? tidySince;
+
   static const leaveRadiusChoices = [50, 100, 150, 200, 300, 500, 1000];
 
   AppSettings copyWith({
@@ -67,6 +79,8 @@ class AppSettings {
     bool? leaveOnPlace,
     bool? leaveOnWifi,
     bool? icloudSync,
+    TidyIntro? tidyIntro,
+    DateTime? tidySince,
   }) =>
       AppSettings(
         swipeAction: swipeAction ?? this.swipeAction,
@@ -77,6 +91,8 @@ class AppSettings {
         leaveOnPlace: leaveOnPlace ?? this.leaveOnPlace,
         leaveOnWifi: leaveOnWifi ?? this.leaveOnWifi,
         icloudSync: icloudSync ?? this.icloudSync,
+        tidyIntro: tidyIntro ?? this.tidyIntro,
+        tidySince: tidySince ?? this.tidySince,
       );
 
   static T _enum<T extends Enum>(List<T> values, Object? name, T fallback) =>
@@ -91,6 +107,8 @@ class AppSettings {
         leaveOnPlace: (j['leaveOnPlace'] as bool?) ?? true,
         leaveOnWifi: (j['leaveOnWifi'] as bool?) ?? true,
         icloudSync: (j['icloudSync'] as bool?) ?? true,
+        tidyIntro: TidyIntro.values.where((v) => v.name == j['tidyIntro']).firstOrNull,
+        tidySince: DateTime.tryParse((j['tidySince'] as String?) ?? ''),
       );
 
   Map<String, dynamic> toJson() => {
@@ -102,5 +120,7 @@ class AppSettings {
         'leaveOnPlace': leaveOnPlace,
         'leaveOnWifi': leaveOnWifi,
         'icloudSync': icloudSync,
+        if (tidyIntro != null) 'tidyIntro': tidyIntro!.name,
+        if (tidySince != null) 'tidySince': tidySince!.toUtc().toIso8601String(),
       };
 }

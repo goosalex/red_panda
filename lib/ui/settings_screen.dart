@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../gamification/bamboo.dart';
 import '../l10n/l10n.dart';
 import '../l10n/labels.dart';
+import '../logic/tidy_up.dart';
 import '../models/app_settings.dart';
 import '../news.dart';
 import '../platform/device.dart';
@@ -31,10 +32,37 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   AppSettings? _s;
 
+  /// The synced tidy-up choice (null: nobody decided yet).
+  TidySetting? _tidy;
+
   @override
   void initState() {
     super.initState();
     widget.store.loadSettings().then((s) => mounted ? setState(() => _s = s) : null);
+    widget.store.loadTidySetting().then((t) => mounted ? setState(() => _tidy = t) : null);
+  }
+
+  /// Whether the morning tidy-up runs: the synced choice, else on for fresh
+  /// installs and off until asked for devices used before.
+  bool get _tidyOn => _tidy?.on ?? _s?.tidyIntro == TidyIntro.none;
+
+  Future<void> _pickTidy() async {
+    final l = context.l10n;
+    final on = await showSettingsDrawer<bool>(
+      context,
+      title: l.settingsTidy,
+      note: l.settingsTidyNote,
+      builder: (ctx) => [
+        _ChoiceTile(selected: _tidyOn, title: l.settingsOn, onTap: () => Navigator.pop(ctx, true)),
+        _ChoiceTile(selected: !_tidyOn, title: l.settingsOff, onTap: () => Navigator.pop(ctx, false)),
+      ],
+    );
+    if (on == null) return;
+    final t = TidySetting(on: on, decidedAt: DateTime.now());
+    setState(() => _tidy = t);
+    await widget.store.saveTidySetting(t);
+    // Hand the choice to the other devices right away.
+    await widget.cloud?.run(enabled: _s!.icloudSync);
   }
 
   Future<void> _update(AppSettings s) async {
@@ -147,6 +175,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     warn: s.icloudSync && (st.state == CloudState.unavailable || st.state == CloudState.failed),
                     onTap: () => _pickCloud(s),
                   ),
+                ),
+                SettingRow(
+                  icon: Icons.cleaning_services_outlined,
+                  title: l.settingsTidy,
+                  value: _tidyOn ? l.settingsOn : l.settingsOff,
+                  onTap: _pickTidy,
                 ),
                 SettingRow(
                   icon: Icons.swipe_right_outlined,

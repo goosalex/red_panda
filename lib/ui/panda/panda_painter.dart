@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 /// The mascot's poses. `sleeping` is the default idle pose.
-enum PandaPose { sleeping, curious, excited, sad }
+enum PandaPose { sleeping, curious, excited, sad, sweeping }
 
 // Palette (from the owner's reference still).
 const _fur = Color(0xFFE0662A);
@@ -59,6 +59,8 @@ class PandaPainter extends CustomPainter {
         _excited(canvas);
       case PandaPose.sad:
         _sad(canvas);
+      case PandaPose.sweeping:
+        _sweeping(canvas);
     }
     canvas.restore();
   }
@@ -236,6 +238,85 @@ class PandaPainter extends CustomPainter {
         look: const Offset(0, 0.35),
         blink: blink * 0.6,
         worried: true);
+  }
+
+  /// Sitting up with a broom (morning tidy-up), sweeping side to side.
+  void _sweeping(Canvas c) {
+    final sweep = _wave; // -1..1
+    _shadow(c, const Offset(100, 194), 150);
+
+    // Tail curled on the ground on the left.
+    final tail = Path()
+      ..moveTo(70, 178)
+      ..cubicTo(44, 192, 20, 184, 18, 160)
+      ..cubicTo(16, 144, 26, 134, 36, 138);
+    _tail(c, tail, maxR: 13, minR: 7);
+
+    _sittingBody(c, 84);
+
+    // Broom: the handle pivots in the paws, the head swishes over the floor.
+    const grip = Offset(122, 128);
+    final foot = Offset(150 + 14 * sweep, 184);
+    final dir = foot - grip;
+    final unit = dir / dir.distance;
+    final top = grip - unit * 62;
+    c.drawLine(top, foot, Paint()
+      ..color = _ink
+      ..strokeWidth = 6 + _line
+      ..strokeCap = StrokeCap.round);
+    c.drawLine(top, foot, Paint()
+      ..color = const Color(0xFF9A6A3A)
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round);
+    // Bristles: a fan around the foot of the handle.
+    c.save();
+    c.translate(foot.dx, foot.dy - 8);
+    c.rotate(-0.4 * math.atan2(dir.dx, -dir.dy));
+    c.scale(1.4);
+    final bristles = Path()
+      ..moveTo(-8, -10)
+      ..lineTo(8, -10)
+      ..lineTo(18, 10)
+      ..quadraticBezierTo(0, 14, -18, 10)
+      ..close();
+    _shape(c, bristles, _p(_gold));
+    final straw = Paint()
+      ..color = const Color(0xFFB87A16)
+      ..strokeWidth = 1.4;
+    for (final x in [-10.0, -4.0, 2.0, 8.0]) {
+      c.drawLine(Offset(x * 0.5, -8), Offset(x, 9), straw);
+    }
+    c.drawLine(const Offset(-9, -9), const Offset(9, -9), Paint()
+      ..color = _limb
+      ..strokeWidth = 3);
+    c.restore();
+
+    // Both front paws on the handle.
+    for (final (from, along) in [(const Offset(98, 132), -10.0), (const Offset(104, 146), 12.0)]) {
+      final paw = grip + unit * along;
+      _limbTube(c, from, paw, 8.5);
+      c.drawCircle(paw, 9 + _line / 2, _p(_ink));
+      c.drawCircle(paw, 9, _p(_limb));
+    }
+
+    _head(c,
+        at: const Offset(84, 80),
+        angle: -0.06 + 0.03 * sweep,
+        eyes: _Eyes.open,
+        mouth: _Mouth.smile,
+        earL: -0.3,
+        earR: 0.3,
+        earScale: 1.05,
+        look: Offset(0.5 + 0.3 * sweep, 0.5),
+        blink: blink);
+
+    // Dust puffs where the broom swishes.
+    for (var i = 0; i < 3; i++) {
+      final u = (phase * 2 + i / 3) % 1.0;
+      final a = (1 - u) * 0.5;
+      c.drawCircle(Offset(170 + 10 * i + 8 * u, 186 - 22 * u), 3 + 4 * u,
+          _p(const Color(0xFFBFA38A).withValues(alpha: a)));
+    }
   }
 
   // ---------------------------------------------------------------- parts

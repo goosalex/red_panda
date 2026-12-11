@@ -141,11 +141,25 @@ void main() {
 
     await tester.tap(find.text('iCloud sync'));
     await settle(tester);
-    await tester.tap(find.text('Off'));
+    await tester.tap(find.text('Off').last); // in the drawer
     await settle(tester);
     expect((await tester.runAsync(store.loadSettings))!.icloudSync, isFalse);
     expect(cloud.status.value.state, CloudState.off);
-    expect(find.text('Off'), findsOneWidget);
+    // iCloud sync and the morning tidy-up (not decided yet here) both read Off.
+    expect(find.text('Off'), findsNWidgets(2));
+  });
+
+  testWidgets('morning tidy-up: the choice goes to the synced file', (tester) async {
+    await pumpSettings(tester);
+    await tester.tap(find.text('Morning tidy-up'));
+    await settle(tester);
+    expect(find.textContaining('Your streak, XP and bamboo stay'), findsOneWidget);
+    await tester.tap(find.text('On').last);
+    await settle(tester);
+    final t = await tester.runAsync(store.loadTidySetting);
+    expect(t!.on, isTrue);
+    expect((await tester.runAsync(store.loadSettings))!.toJson().containsKey('clearTickedDaily'), isFalse,
+        reason: 'not a per-device setting');
   });
 
   testWidgets('location info explains "Always" without tracking', (tester) async {

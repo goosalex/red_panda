@@ -19,6 +19,26 @@ class NewsEntry {
 }
 
 const news = [
+  NewsEntry('0.8.0', 17, [
+    {
+      'en': 'Morning tidy-up: ticked items from before today are cleared away when Red Panda opens. Your streak, XP and bamboo stay. Settings > List',
+      'fr': "Rangement du matin : les éléments cochés avant aujourd'hui sont rangés à l'ouverture de Red Panda. Votre série, vos XP et votre bambou restent. Réglages > Liste",
+      'de': 'Morgenputz: Abgehakte Einträge von vor heute werden weggeräumt, wenn Red Panda öffnet. Serie, XP und Bambus bleiben. Einstellungen > Liste',
+      'es': 'Limpieza de la mañana: los elementos marcados antes de hoy se quitan al abrir Red Panda. Tu racha, tus XP y tu bambú se mantienen. Configuración > Lista',
+      'it': "Pulizia del mattino: gli elementi spuntati prima di oggi vengono tolti all'apertura di Red Panda. Serie, XP e bambù restano. Impostazioni > Elenco",
+      'ja': '朝のおかたづけ：Red Panda を開くと、昨日までにチェックした項目を片づけます。連続記録、XP、竹はそのままです。設定 > リスト',
+      'ar': 'ترتيب الصبح: لما يفتح Red Panda بينشالو العناصر المعلّمة من قبل اليوم. السلسلة والـ XP والخيزران بيضلّوا. الإعدادات > القائمة',
+    },
+    {
+      'en': 'Deleting a ticked item no longer lowers your streak or XP',
+      'fr': "Supprimer un élément coché ne fait plus baisser votre série ni vos XP",
+      'de': 'Einen abgehakten Eintrag zu löschen senkt Serie und XP nicht mehr',
+      'es': 'Borrar un elemento marcado ya no baja tu racha ni tus XP',
+      'it': 'Eliminare un elemento spuntato non abbassa più la serie né gli XP',
+      'ja': 'チェック済みの項目を削除しても、連続記録や XP が減らなくなりました',
+      'ar': 'مسح عنصر معلّم ما عاد ينزّل السلسلة أو الـ XP',
+    },
+  ]),
   NewsEntry('0.7.0', 13, [
     {
       'en': 'New in Settings: Privacy. Red Panda collects nothing: no analytics, no tracking, and your location never leaves your iPhone',

@@ -6,7 +6,7 @@ lang: es
 
 # Política de privacidad
 
-*Última actualización: 12 de noviembre de 2026*
+*Última actualización: 11 de diciembre de 2026*
 
 Red Panda es una app de tareas y notas para iPhone y iPad de Mas Datos GmbH. Su código fuente es público en
 [github.com/goosalex/red_panda](https://github.com/goosalex/red_panda), así que cualquiera puede comprobar lo
@@ -28,7 +28,6 @@ app en tu dispositivo. Si borras Red Panda, se borran.
 Si activas la sincronización con iCloud, tus notas, grabaciones de voz, categorías y el bambú se copian a
 tu propio iCloud Drive, en una carpeta que solo tú puedes leer. Apple los guarda según los
 [términos de iCloud](https://www.apple.com/legal/internet-services/icloud/). No tenemos acceso a tu iCloud.
-Tu ubicación y tu configuración nunca se sincronizan.
 
 ## Ubicación: solo para la canasta de salida
 

@@ -885,8 +885,56 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCloudNote.
   ///
   /// In en, this message translates to:
-  /// **'Notes, voice notes, categories and bamboo sync through your iCloud Drive to every iPhone and iPad signed in to the same Apple Account. Settings stay on each device.'**
+  /// **'Notes, voice notes, categories and bamboo sync through your iCloud Drive to every iPhone and iPad signed in to the same Apple Account. Settings stay on each device, except the morning tidy-up.'**
   String get settingsCloudNote;
+
+  /// No description provided for @settingsTidy.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning tidy-up'**
+  String get settingsTidy;
+
+  /// No description provided for @settingsTidyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When Red Panda opens, ticked items from before today are cleared away. Your streak, XP and bamboo stay. With iCloud sync, the choice applies to all your devices.'**
+  String get settingsTidyNote;
+
+  /// No description provided for @tidyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning tidy-up'**
+  String get tidyTitle;
+
+  /// No description provided for @tidyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'From now on I can sweep away ticked items every morning, so your list starts fresh each day. Your streak, XP and bamboo stay. Shall I clear the ticked items from before today now?'**
+  String get tidyIntro;
+
+  /// No description provided for @tidyAllDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this any time in Settings. With iCloud sync, it applies to all your devices.'**
+  String get tidyAllDevices;
+
+  /// No description provided for @tidyYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, tidy up'**
+  String get tidyYes;
+
+  /// No description provided for @tidyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get tidyNo;
+
+  /// No description provided for @tidyPandaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Red panda with a broom'**
+  String get tidyPandaLabel;
 
   /// No description provided for @settingsOn.
   ///

@@ -496,7 +496,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsCloudNote =>
-      'Las notas, notas de voz, categorías y el bambú se sincronizan por tu iCloud Drive con cada iPhone y iPad que use la misma cuenta de Apple. La configuración se queda en cada dispositivo.';
+      'Las notas, notas de voz, categorías y el bambú se sincronizan por tu iCloud Drive con cada iPhone y iPad que use la misma cuenta de Apple. La configuración se queda en cada dispositivo, salvo la limpieza de la mañana.';
+
+  @override
+  String get settingsTidy => 'Limpieza de la mañana';
+
+  @override
+  String get settingsTidyNote =>
+      'Al abrir Red Panda, se quitan los elementos marcados antes de hoy. Tu racha, tus XP y tu bambú se mantienen. Con la sincronización de iCloud, la opción vale para todos tus dispositivos.';
+
+  @override
+  String get tidyTitle => 'Limpieza de la mañana';
+
+  @override
+  String get tidyIntro =>
+      'A partir de ahora puedo barrer cada mañana los elementos marcados, para que tu lista empiece limpia cada día. Tu racha, tus XP y tu bambú se mantienen. ¿Quito ahora los elementos marcados antes de hoy?';
+
+  @override
+  String get tidyAllDevices =>
+      'Puedes cambiarlo cuando quieras en Configuración. Con la sincronización de iCloud, vale para todos tus dispositivos.';
+
+  @override
+  String get tidyYes => 'Sí, limpia';
+
+  @override
+  String get tidyNo => 'Ahora no';
+
+  @override
+  String get tidyPandaLabel => 'Panda rojo con una escoba';
 
   @override
   String get settingsOn => 'Activado';

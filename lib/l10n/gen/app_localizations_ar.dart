@@ -497,7 +497,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsCloudNote =>
-      'الملاحظات والملاحظات الصوتية والفئات والخيزران بيتزامنوا عبر iCloud Drive على كل iPhone وiPad مسجّلين بنفس حساب Apple. الإعدادات بتضل على كل جهاز لحالو.';
+      'الملاحظات والملاحظات الصوتية والفئات والخيزران بيتزامنوا عبر iCloud Drive على كل iPhone وiPad مسجّلين بنفس حساب Apple. الإعدادات بتضل على كل جهاز لحالو، إلا ترتيب الصبح.';
+
+  @override
+  String get settingsTidy => 'ترتيب الصبح';
+
+  @override
+  String get settingsTidyNote =>
+      'لما يفتح Red Panda، بينشالو العناصر المعلّمة من قبل اليوم. السلسلة والـ XP والخيزران بيضلّوا. مع مزامنة iCloud، الاختيار بيمشي على كل أجهزتك.';
+
+  @override
+  String get tidyTitle => 'ترتيب الصبح';
+
+  @override
+  String get tidyIntro =>
+      'من هلّق وطالع فيني كل صبح كنّس العناصر المعلّمة، لتبلّش قائمتك نضيفة كل يوم. السلسلة والـ XP والخيزران بيضلّوا. بدّك شيل هلّق العناصر المعلّمة من قبل اليوم؟';
+
+  @override
+  String get tidyAllDevices =>
+      'فيك تغيّر هالشي بأي وقت من الإعدادات. مع مزامنة iCloud، بيمشي على كل أجهزتك.';
+
+  @override
+  String get tidyYes => 'إي، رتّب';
+
+  @override
+  String get tidyNo => 'مش هلّق';
+
+  @override
+  String get tidyPandaLabel => 'باندا حمرا ماسكة مكنسة';
 
   @override
   String get settingsOn => 'شغّال';
