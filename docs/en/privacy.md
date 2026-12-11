@@ -26,7 +26,7 @@ your device. Deleting Red Panda deletes them.
 
 If you switch on iCloud sync, your notes, voice recordings, categories and the bamboo are copied to your own iCloud Drive, in a
 folder only you can read. Apple stores them under the [iCloud terms](https://www.apple.com/legal/internet-services/icloud/).
-We have no access to your iCloud. Your location is never synced. Of your settings, only the choice whether to tidy up ticked items each morning is synced, so it is the same on all your devices.
+We have no access to your iCloud. Your location is never synced.
 
 ## Location: only for the leave basket
 

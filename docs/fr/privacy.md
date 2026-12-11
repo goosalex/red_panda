@@ -28,7 +28,7 @@ l'app sur votre appareil. Supprimer Red Panda les supprime.
 Si vous activez la synchronisation iCloud, vos notes, enregistrements vocaux, catégories et le bambou sont
 copiés dans votre propre iCloud Drive, dans un dossier que vous seul pouvez lire. Apple les conserve selon
 les [conditions d'iCloud](https://www.apple.com/legal/internet-services/icloud/). Nous n'avons aucun accès à
-votre iCloud. Votre position n'est jamais synchronisée. De vos réglages, seul le choix de ranger chaque matin les éléments cochés est synchronisé, pour qu'il soit le même sur tous vos appareils.
+votre iCloud. Votre position n'est jamais synchronisée.
 
 ## La position : uniquement pour le panier de départ
 

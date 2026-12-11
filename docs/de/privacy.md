@@ -28,7 +28,7 @@ auf deinem Gerät abgelegt. Wenn du Red Panda löschst, sind sie weg.
 Wenn du iCloud-Sync einschaltest, werden deine Notizen, Sprachaufnahmen, Kategorien und der Bambus in dein
 eigenes iCloud Drive kopiert, in einen Ordner, den nur du lesen kannst. Apple speichert sie gemäß den
 [iCloud-Bedingungen](https://www.apple.com/legal/internet-services/icloud/). Wir haben keinen Zugriff auf
-deine iCloud. Dein Standort wird nie synchronisiert. Von deinen Einstellungen wird nur die Wahl synchronisiert, ob abgehakte Einträge jeden Morgen weggeräumt werden, damit sie auf allen deinen Geräten gleich ist.
+deine iCloud. Dein Standort wird nie synchronisiert.
 
 ## Standort: nur für den Mitnehm-Korb
 
