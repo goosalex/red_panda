@@ -124,6 +124,34 @@ struct StartVoiceNoteIntent: AudioRecordingIntent, LiveActivityIntent {
   }
 }
 
+/// Voice note control and widget button: opens the app and records there.
+/// On iOS 26, StartVoiceNoteIntent did nothing from the Lock Screen control
+/// (no error, no Live Activity): recording can't reliably start from the
+/// background, so this brings the app forward first, like OpenComposeIntent.
+/// The app's list shows the recording (recordingChanged); stop it there or
+/// from the Live Activity. StartVoiceNoteIntent stays for Siri and Shortcuts.
+struct OpenVoiceNoteIntent: AppIntent {
+  static let title: LocalizedStringResource = "New voice note"
+  static let description = IntentDescription("Open Red Panda and record a voice note.")
+  static let openAppWhenRun: Bool = true
+  #if compiler(>=6.2)
+  /// See OpenComposeIntent.
+  @available(iOS 26.0, *)
+  static var supportedModes: IntentModes { .foreground(.immediate) }
+  #endif
+  static let isDiscoverable: Bool = false
+
+  init() {}
+
+  @MainActor
+  func perform() async throws -> some IntentResult {
+    // fromApp: the app is in front, so it may ask for the microphone, and the
+    // Live Activity is optional. Already recording: just shows the app.
+    try await VoiceRecorder.shared.start(fromApp: true)
+    return .result()
+  }
+}
+
 struct StopVoiceNoteIntent: LiveActivityIntent {
   static let title: LocalizedStringResource = "Stop voice note"
   static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed

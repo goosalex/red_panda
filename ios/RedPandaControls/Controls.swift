@@ -22,7 +22,7 @@ struct TextNoteControl: ControlWidget {
 struct VoiceNoteControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
     StaticControlConfiguration(kind: "ch.masdatos.redpanda.control.voice") {
-      ControlWidgetButton(action: StartVoiceNoteIntent()) {
+      ControlWidgetButton(action: OpenVoiceNoteIntent()) {
         Label("Voice note", image: "redpanda.voice")
       }
     }
