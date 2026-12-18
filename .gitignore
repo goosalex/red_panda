@@ -49,3 +49,7 @@ app.*.map.json
 
 # Local signing (team id)
 ios/Flutter/Signing.xcconfig
+
+# App Store screenshots: rebuilt by tool/store_art/make_store_art.py
+/marketing/app_store/*
+!/marketing/app_store/icon/
