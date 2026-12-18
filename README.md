@@ -11,7 +11,8 @@ with a cheerful red panda mascot. Design doc: https://claude.ai/artifact/Lqv8riw
 | --- | --- |
 | `lib/` | Flutter app: note list, ticking off, streak/XP, bamboo, categories, deadlines |
 | `lib/ui/panda/` | Panda stage: drawn placeholder poses (sleeping, curious, excited, sad); swap in image frames via `assets/panda/` |
-| `lib/ui/mascot.dart` | Old face painter, still used for the app icon (`make icon`) |
+| `lib/ui/mascot.dart` | Old face painter (the app icon now comes from `marketing/`, `make icon`) |
+| `marketing/`, `tool/store_art/` | Mascot artwork, App Store icon and screenshots in every language (see `marketing/README.md`) |
 | `lib/logic/`, `lib/gamification/` | List order and filters, bamboo stash (pure Dart, unit-tested) |
 | `ios/Shared/` | Swift shared by app + extension: storage, App Intents, voice recorder |
 | `ios/RedPandaControls/` | Widget extension: Lock Screen / Control Center controls, Live Activity |

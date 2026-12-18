@@ -7,7 +7,7 @@
 #   make run-device install + run on a connected iPhone
 #   make ipa        App Store build -> build/ios/ipa/*.ipa
 #   make upload     upload the ipa to App Store Connect / TestFlight
-#   make icon       regenerate the app icon set from the mascot painter
+#   make icon       regenerate the app icon set from the mascot artwork
 FLUTTER ?= flutter
 
 .PHONY: doctor setup check sim run-sim device run-device ipa upload icon clean

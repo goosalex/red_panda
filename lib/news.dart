@@ -19,6 +19,17 @@ class NewsEntry {
 }
 
 const news = [
+  NewsEntry('0.9.0', 20, [
+    {
+      'en': 'New app icon: the happy face of the red panda',
+      'fr': "Nouvelle icône d'app : le visage joyeux du panda roux",
+      'de': 'Neues App-Symbol: das fröhliche Gesicht des Roten Pandas',
+      'es': 'Nuevo ícono de la app: la cara feliz del panda rojo',
+      'it': "Nuova icona dell'app: il muso felice del panda rosso",
+      'ja': '新しいアプリアイコン：レッサーパンダの笑顔',
+      'ar': 'أيقونة جديدة للتطبيق: وجه الباندا الحمرا وهي مبسوطة',
+    },
+  ]),
   NewsEntry('0.8.0', 17, [
     {
       'en': 'Morning tidy-up: ticked items from before today are cleared away when Red Panda opens. Your streak, XP and bamboo stay. Settings > List',

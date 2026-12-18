@@ -99,6 +99,13 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [ ] Re-record the walkthroughs whenever a language is added or iOS renames a Settings screen (lib/l10n/README.md)
 - [ ] The simulator's Action Button carousel has fewer pages than an iPhone; the walkthrough says to keep swiping
 
+## 0.9.0
+
+- [x] App icon is the happy face of the mascot artwork (`make icon` takes it from `marketing/app_store/icon/`)
+- [x] Sleeping mascot made from the happy one (`tool/store_art/make_sleeping.py`)
+- [x] App Store art (`tool/store_art/make_store_art.py`): 4 screenshots per language for iPhone 6.9", 6.5" and iPad 13", sleeping-panda banners for in-app events (1920x1080, 3840x2160, 1080x1920)
+- [ ] Screenshot cards reuse the 720 px English Quick capture previews: render them larger and per language
+
 ## 0.7.0
 
 - [x] Privacy manifests (PrivacyInfo.xcprivacy) for the app and both extensions: no tracking, no collected data; reasons for UserDefaults (CA92.1) and file dates (C617.1, iCloud sync)
