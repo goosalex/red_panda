@@ -54,6 +54,7 @@ The Dart merge (`lib/storage/cloud_sync.dart`) syncs two **folders**; iCloud giv
 3. **iPhone↔Android sync**: neither iCloud nor Drive serves both without adding Google sign-in to the iOS app too, or running your own backend — which contradicts "no collected data" in the privacy policy.
 
 **Decided (issue #21): option 1.** iPhone and Android are separate worlds; Android ships without sync.
+Later: option 2 for Android↔Android, issue #22 (fast polling while the app is open, background sync only for the widgets).
 
 ### Notifications
 - `POST_NOTIFICATIONS` is a runtime prompt; refused = no nagging at all. Ask at a meaningful moment (first deadline set), not at launch.
