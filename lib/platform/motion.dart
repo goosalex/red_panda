@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'device.dart';
+
 /// Device tilt for the mascot's ears (iOS MotionStreamHandler, Motion.swift).
 class Motion {
   static const _channel = EventChannel('red_panda/motion');
@@ -16,7 +18,7 @@ class Motion {
   static Stream<Offset> tilt() {
     // EventChannel reports a missing native side through FlutterError
     // (fails widget tests), so only listen where the handler exists.
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) {
+    if (kIsWeb || !(defaultTargetPlatform == TargetPlatform.iOS || Device.isAndroid)) {
       return const Stream<Offset>.empty();
     }
     late StreamController<Offset> controller;

@@ -236,5 +236,19 @@
   "privacyOpenTitle": "Open source",
   "privacyOpenBody": "Chaque ligne de Red Panda est publique : tout le monde peut vérifier ces promesses.",
   "privacyPolicyLink": "Politique de confidentialité complète",
-  "privacySourceLink": "Code source sur GitHub"
+  "privacySourceLink": "Code source sur GitHub",
+  "noNotesAndroid": "Pas encore de notes. Ajoutez-en une depuis les Réglages rapides, partagez du texte avec Red Panda, ou touchez +.",
+  "settingsQuickCaptureValueAndroid": "Réglages rapides, partage…",
+  "captureTiles": "Tuiles des Réglages rapides",
+  "captureTilesHow": "Balayez deux fois vers le bas depuis le haut de l'écran, touchez le crayon et faites glisser les tuiles de Red Panda. Elles marchent aussi depuis l'écran verrouillé. Ou ajoutez-les ici :",
+  "captureAddTileText": "Note texte",
+  "captureAddTileBasket": "Panier du panda",
+  "captureAppShortcuts": "Raccourcis de l'icône",
+  "captureAppShortcutsHow": "Appuyez longuement sur l'icône de Red Panda : Note texte ou Panier du panda. Faites-en glisser un sur l'écran d'accueil pour le garder.",
+  "captureShare": "Partager",
+  "captureShareHow": "Dans n'importe quelle app, partagez du texte ou un lien et choisissez Red Panda. Chaque ligne d'une liste devient un élément.",
+  "shareTitle": "Ajouter à Red Panda",
+  "shareAdd": "{count, plural, =1{Ajouter 1 élément} other{Ajouter {count} éléments}}",
+  "shareNothing": "Rien à ajouter. Partagez du texte ou un lien pour créer une tâche.",
+  "shareAdded": "{count, plural, =1{1 élément ajouté} other{{count} éléments ajoutés}}"
 }

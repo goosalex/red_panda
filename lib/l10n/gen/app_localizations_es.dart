@@ -876,4 +876,68 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacySourceLink => 'Código fuente en GitHub';
+
+  @override
+  String get noNotesAndroid =>
+      'Aún no hay notas. Crea una desde la Configuración rápida, comparte texto con Red Panda o toca +.';
+
+  @override
+  String get settingsQuickCaptureValueAndroid =>
+      'Configuración rápida, compartir…';
+
+  @override
+  String get captureTiles => 'Mosaicos de Configuración rápida';
+
+  @override
+  String get captureTilesHow =>
+      'Desliza dos veces hacia abajo desde la parte superior de la pantalla, toca el lápiz y arrastra los mosaicos de Red Panda. También funcionan desde la pantalla bloqueada. O agrégalos aquí:';
+
+  @override
+  String get captureAddTileText => 'Nota de texto';
+
+  @override
+  String get captureAddTileBasket => 'Canasta del panda';
+
+  @override
+  String get captureAppShortcuts => 'Accesos directos del ícono';
+
+  @override
+  String get captureAppShortcutsHow =>
+      'Mantén presionado el ícono de Red Panda: Nota de texto o Canasta del panda. Arrastra uno a la pantalla principal para dejarlo ahí.';
+
+  @override
+  String get captureShare => 'Compartir';
+
+  @override
+  String get captureShareHow =>
+      'En cualquier app, comparte texto o un enlace y elige Red Panda. Cada línea de una lista se vuelve un elemento.';
+
+  @override
+  String get shareTitle => 'Agregar a Red Panda';
+
+  @override
+  String shareAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Agregar $count elementos',
+      one: 'Agregar 1 elemento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNothing =>
+      'Nada que agregar. Comparte texto o un enlace para crear una tarea.';
+
+  @override
+  String shareAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos agregados',
+      one: '1 elemento agregado',
+    );
+    return '$_temp0';
+  }
 }

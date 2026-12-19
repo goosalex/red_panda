@@ -9,6 +9,10 @@ the action (pencil, mic, basket) is hierarchical primary, the little panda
 behind it secondary (rendered lighter), with a gap cut around the action.
 
 usage: python make_glyphs.py OUT_DIR [PREVIEW_DIR]
+       python make_glyphs.py --android android/app/src/main/res
+The --android form writes the same glyphs as vector drawables
+(drawable/ic_redpanda_<name>.xml) for the Quick Settings tiles and launcher
+shortcuts: one white path per layer, the panda behind at half opacity.
 """
 import json
 import math
@@ -316,7 +320,29 @@ def preview_svg(front, back):
 </svg>'''
 
 
+def android_vector(front, back):
+    return f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/glyphs/make_glyphs.py (android mode); same shapes as the iOS symbols. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.5" android:pathData="{svg_d(back)}"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="{svg_d(front)}"/>
+</vector>
+'''
+
+
 def main():
+    if sys.argv[1] == "--android":
+        d = os.path.join(sys.argv[2], "drawable")
+        os.makedirs(d, exist_ok=True)
+        for name, build in GLYPHS.items():
+            front, back = build()
+            path = os.path.join(d, f"ic_{name.replace('.', '_')}.xml")
+            with open(path, "w") as f:
+                f.write(android_vector(front, back))
+            print(path)
+        return
     out = sys.argv[1]
     preview = sys.argv[2] if len(sys.argv) > 2 else None
     for name, build in GLYPHS.items():

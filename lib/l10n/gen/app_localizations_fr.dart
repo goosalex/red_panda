@@ -880,4 +880,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacySourceLink => 'Code source sur GitHub';
+
+  @override
+  String get noNotesAndroid =>
+      'Pas encore de notes. Ajoutez-en une depuis les Réglages rapides, partagez du texte avec Red Panda, ou touchez +.';
+
+  @override
+  String get settingsQuickCaptureValueAndroid => 'Réglages rapides, partage…';
+
+  @override
+  String get captureTiles => 'Tuiles des Réglages rapides';
+
+  @override
+  String get captureTilesHow =>
+      'Balayez deux fois vers le bas depuis le haut de l\'écran, touchez le crayon et faites glisser les tuiles de Red Panda. Elles marchent aussi depuis l\'écran verrouillé. Ou ajoutez-les ici :';
+
+  @override
+  String get captureAddTileText => 'Note texte';
+
+  @override
+  String get captureAddTileBasket => 'Panier du panda';
+
+  @override
+  String get captureAppShortcuts => 'Raccourcis de l\'icône';
+
+  @override
+  String get captureAppShortcutsHow =>
+      'Appuyez longuement sur l\'icône de Red Panda : Note texte ou Panier du panda. Faites-en glisser un sur l\'écran d\'accueil pour le garder.';
+
+  @override
+  String get captureShare => 'Partager';
+
+  @override
+  String get captureShareHow =>
+      'Dans n\'importe quelle app, partagez du texte ou un lien et choisissez Red Panda. Chaque ligne d\'une liste devient un élément.';
+
+  @override
+  String get shareTitle => 'Ajouter à Red Panda';
+
+  @override
+  String shareAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ajouter $count éléments',
+      one: 'Ajouter 1 élément',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNothing =>
+      'Rien à ajouter. Partagez du texte ou un lien pour créer une tâche.';
+
+  @override
+  String shareAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments ajoutés',
+      one: '1 élément ajouté',
+    );
+    return '$_temp0';
+  }
 }

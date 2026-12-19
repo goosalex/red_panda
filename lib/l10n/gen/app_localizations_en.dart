@@ -872,4 +872,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacySourceLink => 'Source code on GitHub';
+
+  @override
+  String get noNotesAndroid =>
+      'No notes yet. Capture one from Quick Settings, share text to Red Panda, or tap +.';
+
+  @override
+  String get settingsQuickCaptureValueAndroid => 'Quick Settings, share…';
+
+  @override
+  String get captureTiles => 'Quick Settings tiles';
+
+  @override
+  String get captureTilesHow =>
+      'Swipe down twice from the top of the screen, tap the pencil and drag Red Panda\'s tiles in. They also work from the lock screen. Or add them here:';
+
+  @override
+  String get captureAddTileText => 'Text note';
+
+  @override
+  String get captureAddTileBasket => 'Panda\'s basket';
+
+  @override
+  String get captureAppShortcuts => 'App icon shortcuts';
+
+  @override
+  String get captureAppShortcutsHow =>
+      'Touch and hold the Red Panda icon: Text note or Panda\'s basket. Drag one onto the Home screen to keep it there.';
+
+  @override
+  String get captureShare => 'Share';
+
+  @override
+  String get captureShareHow =>
+      'In any app, share some text or a link and pick Red Panda. Each line of a list becomes its own item.';
+
+  @override
+  String get shareTitle => 'Add to Red Panda';
+
+  @override
+  String shareAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count items',
+      one: 'Add 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNothing =>
+      'Nothing to add. Share some text or a link to make a to-do.';
+
+  @override
+  String shareAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items added',
+      one: '1 item added',
+    );
+    return '$_temp0';
+  }
 }

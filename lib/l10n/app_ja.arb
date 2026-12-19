@@ -236,5 +236,19 @@
   "privacyOpenTitle": "オープンソース",
   "privacyOpenBody": "Red Panda のコードはすべて公開されているので、誰でもこの約束を確かめられます。",
   "privacyPolicyLink": "プライバシーポリシー全文",
-  "privacySourceLink": "GitHub のソースコード"
+  "privacySourceLink": "GitHub のソースコード",
+  "noNotesAndroid": "まだメモがありません。クイック設定から記録するか、テキストを Red Panda に共有するか、+ をタップしてください。",
+  "settingsQuickCaptureValueAndroid": "クイック設定、共有…",
+  "captureTiles": "クイック設定のタイル",
+  "captureTilesHow": "画面の上から2回下にスワイプし、鉛筆をタップして Red Panda のタイルをドラッグします。ロック画面からも使えます。ここから追加することもできます：",
+  "captureAddTileText": "テキストメモ",
+  "captureAddTileBasket": "パンダのかご",
+  "captureAppShortcuts": "アイコンのショートカット",
+  "captureAppShortcutsHow": "Red Panda のアイコンを長押し：テキストメモ、またはパンダのかご。ホーム画面にドラッグすると置いておけます。",
+  "captureShare": "共有",
+  "captureShareHow": "どのアプリからでも、テキストやリンクを共有して Red Panda を選びます。リストの各行がそれぞれ項目になります。",
+  "shareTitle": "Red Panda に追加",
+  "shareAdd": "{count, plural, other{{count} 件を追加}}",
+  "shareNothing": "追加するものがありません。テキストやリンクを共有して、やることを作りましょう。",
+  "shareAdded": "{count, plural, other{{count} 件を追加しました}}"
 }

@@ -11,6 +11,7 @@ import '../platform/leave_basket.dart';
 import '../platform/shortcuts_links.dart';
 import '../storage/cloud_sync.dart';
 import '../storage/note_store.dart';
+import 'android_quick_capture.dart';
 import 'link_text.dart';
 import 'privacy_page.dart';
 import 'readable.dart';
@@ -147,7 +148,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   void _openQuickCapture() => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => QuickCapturePage(
+        builder: (_) => Device.isAndroid ? const AndroidQuickCapturePage() : QuickCapturePage(
           onNagSettings: () => _pickNag(_s!),
           onBasketSettings: _openBasket,
         ),
@@ -166,6 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               padding: readableInsets(context),
               children: [
                 _Header(l.settingsHeaderList),
+                if (Device.cloudSync)
                 ValueListenableBuilder(
                   valueListenable: cloud,
                   builder: (_, st, _) => SettingRow(
@@ -188,7 +190,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   value: s.swipeAction.title(l),
                   onTap: () => _pickSwipe(s),
                 ),
-                _Header(l.settingsHeaderReminders),
+                if (Device.reminders || Device.leaveReminder) _Header(l.settingsHeaderReminders),
+                if (Device.reminders) ...[
                 SettingRow(
                   icon: Icons.notifications_outlined,
                   title: l.settingsNag,
@@ -207,6 +210,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   value: hourLabel(s.quietEndHour),
                   onTap: () => _pickHour(s.quietEndHour, (h) => _s!.copyWith(quietEndHour: h)),
                 ),
+                ],
+                if (Device.leaveReminder)
                 SettingRow(
                   icon: Icons.shopping_basket_outlined,
                   title: l.settingsLeaveBasket,
@@ -224,7 +229,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 SettingRow(
                   icon: Icons.bolt_outlined,
                   title: l.settingsQuickCapture,
-                  value: l.settingsQuickCaptureValue,
+                  value: Device.isAndroid ? l.settingsQuickCaptureValueAndroid : l.settingsQuickCaptureValue,
                   page: true,
                   onTap: _openQuickCapture,
                 ),

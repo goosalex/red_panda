@@ -539,5 +539,42 @@
   "privacyOpenTitle": "Open source",
   "privacyOpenBody": "Every line of Red Panda is public, so anyone can check these promises.",
   "privacyPolicyLink": "Full privacy policy",
-  "privacySourceLink": "Source code on GitHub"
+  "privacySourceLink": "Source code on GitHub",
+  "noNotesAndroid": "No notes yet. Capture one from Quick Settings, share text to Red Panda, or tap +.",
+  "@noNotesAndroid": {
+    "description": "Empty list on Android, which has Quick Settings tiles and the share sheet instead of the Lock Screen controls."
+  },
+  "settingsQuickCaptureValueAndroid": "Quick Settings, share…",
+  "@settingsQuickCaptureValueAndroid": {
+    "description": "Quick capture row value on Android."
+  },
+  "captureTiles": "Quick Settings tiles",
+  "captureTilesHow": "Swipe down twice from the top of the screen, tap the pencil and drag Red Panda's tiles in. They also work from the lock screen. Or add them here:",
+  "@captureTilesHow": {
+    "description": "Android Quick capture page. 'Quick Settings' is Android's name for the panel under the status bar."
+  },
+  "captureAddTileText": "Text note",
+  "captureAddTileBasket": "Panda's basket",
+  "captureAppShortcuts": "App icon shortcuts",
+  "captureAppShortcutsHow": "Touch and hold the Red Panda icon: Text note or Panda's basket. Drag one onto the Home screen to keep it there.",
+  "captureShare": "Share",
+  "captureShareHow": "In any app, share some text or a link and pick Red Panda. Each line of a list becomes its own item.",
+  "shareTitle": "Add to Red Panda",
+  "shareAdd": "{count, plural, =1{Add 1 item} other{Add {count} items}}",
+  "@shareAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareNothing": "Nothing to add. Share some text or a link to make a to-do.",
+  "shareAdded": "{count, plural, =1{1 item added} other{{count} items added}}",
+  "@shareAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

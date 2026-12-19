@@ -236,5 +236,19 @@
   "privacyOpenTitle": "Open Source",
   "privacyOpenBody": "Jede Zeile von Red Panda ist öffentlich, so kann jede und jeder diese Versprechen prüfen.",
   "privacyPolicyLink": "Vollständige Datenschutzerklärung",
-  "privacySourceLink": "Quellcode auf GitHub"
+  "privacySourceLink": "Quellcode auf GitHub",
+  "noNotesAndroid": "Noch keine Notizen. Halte eine über die Schnelleinstellungen fest, teile Text mit Red Panda, oder tippe auf +.",
+  "settingsQuickCaptureValueAndroid": "Schnelleinstellungen, Teilen …",
+  "captureTiles": "Kacheln in den Schnelleinstellungen",
+  "captureTilesHow": "Wische zweimal vom oberen Bildschirmrand nach unten, tippe auf den Stift und ziehe die Kacheln von Red Panda hinein. Sie funktionieren auch auf dem Sperrbildschirm. Oder füge sie hier hinzu:",
+  "captureAddTileText": "Textnotiz",
+  "captureAddTileBasket": "Pandas Korb",
+  "captureAppShortcuts": "Verknüpfungen am App-Symbol",
+  "captureAppShortcutsHow": "Halte das Red-Panda-Symbol gedrückt: Textnotiz oder Pandas Korb. Zieh eine davon auf den Startbildschirm, um sie dort zu behalten.",
+  "captureShare": "Teilen",
+  "captureShareHow": "Teile in einer beliebigen App Text oder einen Link und wähle Red Panda. Jede Zeile einer Liste wird ein eigener Eintrag.",
+  "shareTitle": "Zu Red Panda hinzufügen",
+  "shareAdd": "{count, plural, =1{1 Eintrag hinzufügen} other{{count} Einträge hinzufügen}}",
+  "shareNothing": "Nichts hinzuzufügen. Teile Text oder einen Link, um eine Aufgabe zu erstellen.",
+  "shareAdded": "{count, plural, =1{1 Eintrag hinzugefügt} other{{count} Einträge hinzugefügt}}"
 }

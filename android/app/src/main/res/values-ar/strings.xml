@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native texts (tiles, launcher shortcuts, share sheet). Same wording as the iOS
+     controls in ios/RedPandaControls/Localizable.xcstrings. -->
+<resources>
+    <string name="tile_text_note">ملاحظة نصّية</string>
+    <string name="tile_basket">سلّة الباندا</string>
+    <string name="shortcut_text_note_long">اكتب ملاحظة نصّية</string>
+    <string name="shortcut_basket_long">فرجيني سلّة الباندا</string>
+    <string name="share_label">زيد على Red Panda</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts (long-press the icon), the Android stand-in for the Action Button
+     and Siri. MainActivity hands the action to Dart (takeCompose / takeBasket). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="text_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_note"
+        android:shortcutShortLabel="@string/tile_text_note"
+        android:shortcutLongLabel="@string/shortcut_text_note_long">
+        <intent
+            android:action="ch.masdatos.redpanda.action.COMPOSE"
+            android:targetPackage="ch.masdatos.redpanda"
+            android:targetClass="ch.masdatos.redpanda.MainActivity"/>
+    </shortcut>
+    <shortcut
+        android:shortcutId="basket"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_basket"
+        android:shortcutShortLabel="@string/tile_basket"
+        android:shortcutLongLabel="@string/shortcut_basket_long">
+        <intent
+            android:action="ch.masdatos.redpanda.action.BASKET"
+            android:targetPackage="ch.masdatos.redpanda"
+            android:targetClass="ch.masdatos.redpanda.MainActivity"/>
+    </shortcut>
+</shortcuts>

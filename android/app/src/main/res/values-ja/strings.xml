@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native texts (tiles, launcher shortcuts, share sheet). Same wording as the iOS
+     controls in ios/RedPandaControls/Localizable.xcstrings. -->
+<resources>
+    <string name="tile_text_note">テキストメモ</string>
+    <string name="tile_basket">パンダのかご</string>
+    <string name="shortcut_text_note_long">テキストメモを書く</string>
+    <string name="shortcut_basket_long">パンダのかごを表示</string>
+    <string name="share_label">Red Panda に追加</string>
+</resources>

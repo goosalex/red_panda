@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 
+import '../logic/shared_text.dart';
+
 /// Requests from the Text note control (iOS OpenComposeIntent) to open the
 /// compose sheet. Native keeps one pending flag; [take] reads and clears it,
 /// and native pings 'compose' when the app is already running.
@@ -28,6 +30,34 @@ class ComposeRequests {
   /// Whether the "Panda's basket" control or widget button asked to show the
   /// leave basket (and clears it). Pinged like compose requests.
   static Future<bool> takeBasket() => _take('takeBasket');
+
+  /// Text shared to Red Panda (Android share target), as to-do items, or
+  /// null when nothing is waiting. iOS has its own share extension.
+  static Future<List<String>?> takeShared() async {
+    try {
+      final m = await channel.invokeMapMethod<String, Object?>('takeShared');
+      final text = m?['text'] as String?;
+      if (text == null) return null;
+      final url = SharedText.singleWebUrl(text);
+      return url != null ? [SharedText.linkItem(url, m?['subject'] as String?)] : SharedText.items(text);
+    } on MissingPluginException {
+      return null;
+    } on PlatformException {
+      return null;
+    }
+  }
+
+  /// Asks Android to add a Quick Settings tile ('text' or 'basket'). The
+  /// system shows its own confirmation.
+  static Future<void> addTile(String tile) async {
+    try {
+      await channel.invokeMethod<void>('addTile', {'tile': tile});
+    } on MissingPluginException {
+      // iOS, tests.
+    } on PlatformException {
+      // Not offered by this launcher.
+    }
+  }
 
   static Future<bool> _take(String method) async {
     try {

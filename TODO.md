@@ -99,6 +99,13 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [ ] Re-record the walkthroughs whenever a language is added or iOS renames a Settings screen (lib/l10n/README.md)
 - [ ] The simulator's Action Button carousel has fewer pages than an iPhone; the walkthrough says to keep swiping
 
+## Android (issue #21, ANDROID.md)
+
+- [x] Phase 1: `android/` app, minSdk 35; iOS-only settings hidden; launcher icon; ear wiggle
+- [x] Phase 2: Quick Settings tiles, launcher shortcuts, share target
+- [ ] First run on a real Pixel and Samsung (only built so far, never run)
+- [ ] Phase 3: reminders · Phase 4: widget · Phase 5: voice notes · Phase 6: leave basket · Phase 7: store
+
 ## 0.9.1
 
 - [x] iOS 26: the Voice note control on the Lock Screen did nothing (no error, no Live Activity). The control and the Home Screen widget button now run OpenVoiceNoteIntent, which opens the app (`supportedModes` `.foreground(.immediate)`) and records there. StartVoiceNoteIntent (background recording) stays for Siri and Shortcuts (#18)

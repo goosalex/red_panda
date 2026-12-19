@@ -877,4 +877,68 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySourceLink => 'Quellcode auf GitHub';
+
+  @override
+  String get noNotesAndroid =>
+      'Noch keine Notizen. Halte eine über die Schnelleinstellungen fest, teile Text mit Red Panda, oder tippe auf +.';
+
+  @override
+  String get settingsQuickCaptureValueAndroid =>
+      'Schnelleinstellungen, Teilen …';
+
+  @override
+  String get captureTiles => 'Kacheln in den Schnelleinstellungen';
+
+  @override
+  String get captureTilesHow =>
+      'Wische zweimal vom oberen Bildschirmrand nach unten, tippe auf den Stift und ziehe die Kacheln von Red Panda hinein. Sie funktionieren auch auf dem Sperrbildschirm. Oder füge sie hier hinzu:';
+
+  @override
+  String get captureAddTileText => 'Textnotiz';
+
+  @override
+  String get captureAddTileBasket => 'Pandas Korb';
+
+  @override
+  String get captureAppShortcuts => 'Verknüpfungen am App-Symbol';
+
+  @override
+  String get captureAppShortcutsHow =>
+      'Halte das Red-Panda-Symbol gedrückt: Textnotiz oder Pandas Korb. Zieh eine davon auf den Startbildschirm, um sie dort zu behalten.';
+
+  @override
+  String get captureShare => 'Teilen';
+
+  @override
+  String get captureShareHow =>
+      'Teile in einer beliebigen App Text oder einen Link und wähle Red Panda. Jede Zeile einer Liste wird ein eigener Eintrag.';
+
+  @override
+  String get shareTitle => 'Zu Red Panda hinzufügen';
+
+  @override
+  String shareAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge hinzufügen',
+      one: '1 Eintrag hinzufügen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNothing =>
+      'Nichts hinzuzufügen. Teile Text oder einen Link, um eine Aufgabe zu erstellen.';
+
+  @override
+  String shareAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge hinzugefügt',
+      one: '1 Eintrag hinzugefügt',
+    );
+    return '$_temp0';
+  }
 }

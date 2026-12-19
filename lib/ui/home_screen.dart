@@ -32,6 +32,7 @@ import 'note_editor.dart';
 import 'note_tile.dart';
 import 'panda/panda_stage.dart';
 import 'settings_screen.dart';
+import 'share_sheet.dart';
 import 'tidy_sheet.dart';
 import 'walkthrough.dart';
 import '../platform/clock.dart';
@@ -382,8 +383,33 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // open doesn't reopen it later.
     final wanted = await ComposeRequests.take();
     final basket = await ComposeRequests.takeBasket();
+    final shared = await ComposeRequests.takeShared();
     if (basket && mounted) await _showBasket();
+    if (shared != null && mounted) await _addShared(shared);
     if (wanted && !_composing && mounted) await _addText();
+  }
+
+  /// Text shared from another app (Android): the user picks which items to add.
+  Future<void> _addShared(List<String> items) async {
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    final chosen = await showShareSheet(context, items);
+    if (chosen == null || chosen.isEmpty) return;
+    // Unranked notes are listed newest first: the first item gets the newest
+    // time so the list keeps the shared order (as the iOS share extension).
+    final now = clockNow();
+    await widget.store.saveAll([
+      for (var i = 0; i < chosen.length; i++)
+        Note(
+          id: NoteStore.newId(),
+          createdAt: now.subtract(Duration(seconds: i)),
+          kind: NoteKind.text,
+          text: chosen[i],
+        ),
+    ]);
+    await _reload();
+    if (!mounted) return;
+    _stage.greet();
+    _say(context.l10n.shareAdded(chosen.length));
   }
 
   /// "Panda's basket" control / widget button: the list shows only the
@@ -916,7 +942,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _RecordButton(since: _recordingSince, busy: _recordBusy, onPressed: _toggleRecording),
+                if (Device.voiceNotes)
+                  _RecordButton(since: _recordingSince, busy: _recordBusy, onPressed: _toggleRecording)
+                else
+                  const SizedBox.shrink(),
                 FloatingActionButton(
                   heroTag: 'add',
                   tooltip: context.l10n.newTextNote,
@@ -968,7 +997,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           armed: _leave.armed && basketCount > 0,
                           selected: _basketOnly,
                           onTap: () => setState(() => _basketOnly = !_basketOnly),
-                          onLongPress: _basketSheet,
+                          onLongPress: Device.leaveReminder ? _basketSheet : () {},
                           onDropNote: _toggleBasket,
                         ),
                       ),
@@ -1014,6 +1043,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 ? (SkyButton.isDay(now)
                                     ? context.l10n.emptyCategoryDay(filter.name)
                                     : context.l10n.emptyCategoryNight(filter.name))
+                                : Device.isAndroid
+                                ? context.l10n.noNotesAndroid
                                 : (Device.isPad ? context.l10n.noNotesPad : context.l10n.noNotes),
                             textAlign: TextAlign.center,
                           ),

@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
+import '../platform/device.dart';
+import '../platform/leave_basket.dart';
 import 'walkthrough.dart';
 
 /// Text whose `[words](walkthrough)` parts are blue links that play that
@@ -57,7 +59,11 @@ class _LinkTextState extends State<LinkText> {
         spans.add(TextSpan(text: m[1]));
       } else {
         final r = TapGestureRecognizer()
-          ..onTap = () => widget.onLink != null ? widget.onLink!(w) : showWalkthrough(context, w);
+          // Android: the walkthroughs show iOS Settings; open the app's own
+          // page in Android Settings instead (permissions live there).
+          ..onTap = () => Device.isAndroid
+              ? LeaveBasket.openSettings()
+              : (widget.onLink != null ? widget.onLink!(w) : showWalkthrough(context, w));
         _recognizers.add(r);
         spans.add(TextSpan(text: m[1], style: const TextStyle(color: linkBlue), recognizer: r));
       }

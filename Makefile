@@ -64,6 +64,7 @@ aab: check
 
 icon: setup
 	sh tool/app_icon/make_icons.sh
+	python3 tool/app_icon/make_android_icons.py
 
 clean:
 	$(FLUTTER) clean

@@ -83,8 +83,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -92,9 +91,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1536,6 +1533,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Source code on GitHub'**
   String get privacySourceLink;
+
+  /// Empty list on Android, which has Quick Settings tiles and the share sheet instead of the Lock Screen controls.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes yet. Capture one from Quick Settings, share text to Red Panda, or tap +.'**
+  String get noNotesAndroid;
+
+  /// Quick capture row value on Android.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Settings, share…'**
+  String get settingsQuickCaptureValueAndroid;
+
+  /// No description provided for @captureTiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Settings tiles'**
+  String get captureTiles;
+
+  /// Android Quick capture page. 'Quick Settings' is Android's name for the panel under the status bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe down twice from the top of the screen, tap the pencil and drag Red Panda\'s tiles in. They also work from the lock screen. Or add them here:'**
+  String get captureTilesHow;
+
+  /// No description provided for @captureAddTileText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text note'**
+  String get captureAddTileText;
+
+  /// No description provided for @captureAddTileBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Panda\'s basket'**
+  String get captureAddTileBasket;
+
+  /// No description provided for @captureAppShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon shortcuts'**
+  String get captureAppShortcuts;
+
+  /// No description provided for @captureAppShortcutsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch and hold the Red Panda icon: Text note or Panda\'s basket. Drag one onto the Home screen to keep it there.'**
+  String get captureAppShortcutsHow;
+
+  /// No description provided for @captureShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get captureShare;
+
+  /// No description provided for @captureShareHow.
+  ///
+  /// In en, this message translates to:
+  /// **'In any app, share some text or a link and pick Red Panda. Each line of a list becomes its own item.'**
+  String get captureShareHow;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Red Panda'**
+  String get shareTitle;
+
+  /// No description provided for @shareAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Add 1 item} other{Add {count} items}}'**
+  String shareAdd(int count);
+
+  /// No description provided for @shareNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to add. Share some text or a link to make a to-do.'**
+  String get shareNothing;
+
+  /// No description provided for @shareAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item added} other{{count} items added}}'**
+  String shareAdded(int count);
 }
 
 class _AppLocalizationsDelegate

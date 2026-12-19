@@ -835,4 +835,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacySourceLink => 'GitHub のソースコード';
+
+  @override
+  String get noNotesAndroid =>
+      'まだメモがありません。クイック設定から記録するか、テキストを Red Panda に共有するか、+ をタップしてください。';
+
+  @override
+  String get settingsQuickCaptureValueAndroid => 'クイック設定、共有…';
+
+  @override
+  String get captureTiles => 'クイック設定のタイル';
+
+  @override
+  String get captureTilesHow =>
+      '画面の上から2回下にスワイプし、鉛筆をタップして Red Panda のタイルをドラッグします。ロック画面からも使えます。ここから追加することもできます：';
+
+  @override
+  String get captureAddTileText => 'テキストメモ';
+
+  @override
+  String get captureAddTileBasket => 'パンダのかご';
+
+  @override
+  String get captureAppShortcuts => 'アイコンのショートカット';
+
+  @override
+  String get captureAppShortcutsHow =>
+      'Red Panda のアイコンを長押し：テキストメモ、またはパンダのかご。ホーム画面にドラッグすると置いておけます。';
+
+  @override
+  String get captureShare => '共有';
+
+  @override
+  String get captureShareHow =>
+      'どのアプリからでも、テキストやリンクを共有して Red Panda を選びます。リストの各行がそれぞれ項目になります。';
+
+  @override
+  String get shareTitle => 'Red Panda に追加';
+
+  @override
+  String shareAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を追加',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNothing => '追加するものがありません。テキストやリンクを共有して、やることを作りましょう。';
+
+  @override
+  String shareAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件を追加しました',
+    );
+    return '$_temp0';
+  }
 }

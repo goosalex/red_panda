@@ -236,5 +236,19 @@
   "privacyOpenTitle": "مفتوح المصدر",
   "privacyOpenBody": "كل سطر من Red Panda منشور، فأي حدا فيه يتأكد من هالوعود.",
   "privacyPolicyLink": "سياسة الخصوصية كاملة",
-  "privacySourceLink": "الكود المصدري على GitHub"
+  "privacySourceLink": "الكود المصدري على GitHub",
+  "noNotesAndroid": "لسّا ما في ملاحظات. سجّل وحدة من الإعدادات السريعة، أو شارك نص مع Red Panda، أو كبوس +.",
+  "settingsQuickCaptureValueAndroid": "الإعدادات السريعة، المشاركة…",
+  "captureTiles": "مربّعات الإعدادات السريعة",
+  "captureTilesHow": "اسحب لتحت مرّتين من فوق الشاشة، كبوس على القلم واسحب مربّعات Red Panda لجوّا. بتشتغل كمان من شاشة القفل. أو زيدها من هون:",
+  "captureAddTileText": "ملاحظة نصّية",
+  "captureAddTileBasket": "سلّة الباندا",
+  "captureAppShortcuts": "اختصارات الأيقونة",
+  "captureAppShortcutsHow": "اضغط مطوّل على أيقونة Red Panda: ملاحظة نصّية أو سلّة الباندا. اسحب وحدة منهن على الشاشة الرئيسية لتضل هونيك.",
+  "captureShare": "مشاركة",
+  "captureShareHow": "من أي تطبيق، شارك نص أو رابط واختار Red Panda. كل سطر من القائمة بيصير عنصر لحاله.",
+  "shareTitle": "زيد على Red Panda",
+  "shareAdd": "{count, plural, =1{زيد عنصر واحد} other{زيد {count} عناصر}}",
+  "shareNothing": "ما في شي ينزاد. شارك نص أو رابط لتعمل مهمّة.",
+  "shareAdded": "{count, plural, =1{انزاد عنصر واحد} other{انزاد {count} عناصر}}"
 }

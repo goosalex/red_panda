@@ -879,4 +879,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacySourceLink => 'الكود المصدري على GitHub';
+
+  @override
+  String get noNotesAndroid =>
+      'لسّا ما في ملاحظات. سجّل وحدة من الإعدادات السريعة، أو شارك نص مع Red Panda، أو كبوس +.';
+
+  @override
+  String get settingsQuickCaptureValueAndroid => 'الإعدادات السريعة، المشاركة…';
+
+  @override
+  String get captureTiles => 'مربّعات الإعدادات السريعة';
+
+  @override
+  String get captureTilesHow =>
+      'اسحب لتحت مرّتين من فوق الشاشة، كبوس على القلم واسحب مربّعات Red Panda لجوّا. بتشتغل كمان من شاشة القفل. أو زيدها من هون:';
+
+  @override
+  String get captureAddTileText => 'ملاحظة نصّية';
+
+  @override
+  String get captureAddTileBasket => 'سلّة الباندا';
+
+  @override
+  String get captureAppShortcuts => 'اختصارات الأيقونة';
+
+  @override
+  String get captureAppShortcutsHow =>
+      'اضغط مطوّل على أيقونة Red Panda: ملاحظة نصّية أو سلّة الباندا. اسحب وحدة منهن على الشاشة الرئيسية لتضل هونيك.';
+
+  @override
+  String get captureShare => 'مشاركة';
+
+  @override
+  String get captureShareHow =>
+      'من أي تطبيق، شارك نص أو رابط واختار Red Panda. كل سطر من القائمة بيصير عنصر لحاله.';
+
+  @override
+  String get shareTitle => 'زيد على Red Panda';
+
+  @override
+  String shareAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'زيد $count عناصر',
+      one: 'زيد عنصر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNothing => 'ما في شي ينزاد. شارك نص أو رابط لتعمل مهمّة.';
+
+  @override
+  String shareAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'انزاد $count عناصر',
+      one: 'انزاد عنصر واحد',
+    );
+    return '$_temp0';
+  }
 }
