@@ -53,7 +53,7 @@ The Dart merge (`lib/storage/cloud_sync.dart`) syncs two **folders**; iCloud giv
 2. **Google Drive `appDataFolder`** via REST: needs Google sign-in, OAuth consent screen and a transport that downloads into a local mirror folder so `CloudSync` can stay. Android↔Android only.
 3. **iPhone↔Android sync**: neither iCloud nor Drive serves both without adding Google sign-in to the iOS app too, or running your own backend — which contradicts "no collected data" in the privacy policy.
 
-Recommendation: 1 for the first release. Ask yourself whether anyone actually owns both platforms before paying for 3.
+**Decided (issue #21): option 1.** iPhone and Android are separate worlds; Android ships without sync.
 
 ### Notifications
 - `POST_NOTIFICATIONS` is a runtime prompt; refused = no nagging at all. Ask at a meaningful moment (first deadline set), not at launch.
@@ -68,6 +68,8 @@ Write Kotlin behind the existing channel; the Dart side already treats native as
 ## Phases
 
 1. **Skeleton** — `flutter create --platforms=android .`, package `ch.masdatos.redpanda`, minSdk 35, edge-to-edge (forced on 15) and predictive back checked, storage path, `isPad` → "is large screen". Result: the app runs, everything native no-ops. *(small)*
+   - Done: `android/` with id `ch.masdatos.redpanda`, minSdk 35 / targetSdk 36, release signing from `android/key.properties`, predictive back, `MainActivity.kt` answering `containerPath`, `isPad`, `openAppSettings`, `openUrl`, `share`, `takeCompose`/`takeBasket`; `make apk` builds.
+   - Open: run on a device (edge-to-edge insets, back gesture, tablet layout); hide iOS-only settings (iCloud, Action Button, Siri, Shortcuts links, walkthroughs) on Android; adaptive launcher icon from `marketing/`.
 2. **Capture paths** — share target, launcher shortcuts, three Quick Settings tiles, `takeCompose`/`takeBasket`. *(small)*
 3. **Notifications** — reminders, channels, quiet hours, boot reschedule. *(medium)*
 4. **Home Screen widget** — Glance, small + medium, mood panda images, open count, buttons, in-app "Add widget". *(medium)*
