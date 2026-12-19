@@ -99,6 +99,12 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [ ] Re-record the walkthroughs whenever a language is added or iOS renames a Settings screen (lib/l10n/README.md)
 - [ ] The simulator's Action Button carousel has fewer pages than an iPhone; the walkthrough says to keep swiping
 
+## 0.9.1
+
+- [x] iOS 26: the Voice note control on the Lock Screen did nothing (no error, no Live Activity). The control and the Home Screen widget button now run OpenVoiceNoteIntent, which opens the app (`supportedModes` `.foreground(.immediate)`) and records there. StartVoiceNoteIntent (background recording) stays for Siri and Shortcuts (#18)
+- [ ] Confirm on an iOS 26 iPhone via TestFlight: tapping Voice note opens Red Panda and the list shows the recording
+- [ ] Check whether Siri ("Voice note with Red Panda") and the Action Button still record in the background on iOS 26; if not, move them to OpenVoiceNoteIntent too
+
 ## 0.9.0
 
 - [x] App icon is the happy face of the mascot artwork (`make icon` takes it from `marketing/app_store/icon/`)

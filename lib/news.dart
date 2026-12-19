@@ -19,6 +19,17 @@ class NewsEntry {
 }
 
 const news = [
+  NewsEntry('0.9.1', 19, [
+    {
+      'en': 'Fix: the Voice note button on the Lock Screen did nothing. It now opens Red Panda and starts recording',
+      'fr': "Correction : le bouton Note vocale de l'écran verrouillé ne faisait rien. Il ouvre maintenant Red Panda et lance l'enregistrement",
+      'de': 'Behoben: Die Taste Sprachnotiz auf dem Sperrbildschirm tat nichts. Sie öffnet jetzt Red Panda und startet die Aufnahme',
+      'es': 'Corregido: el botón Nota de voz de la pantalla bloqueada no hacía nada. Ahora abre Red Panda y empieza a grabar',
+      'it': "Corretto: il pulsante Nota vocale nella schermata di blocco non faceva nulla. Ora apre Red Panda e avvia la registrazione",
+      'ja': '修正：ロック画面のボイスメモボタンが反応しませんでした。Red Panda を開いて録音を始めるようになりました',
+      'ar': 'تصليح: زر الملاحظة الصوتية على شاشة القفل ما كان يعمل شي. هلّق بيفتح Red Panda وبيبلّش التسجيل',
+    },
+  ]),
   NewsEntry('0.9.0', 20, [
     {
       'en': 'New app icon: the happy face of the red panda',

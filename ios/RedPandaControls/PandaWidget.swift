@@ -323,7 +323,7 @@ struct PandaWidgetView: View {
       .frame(maxWidth: .infinity, alignment: .leading)
       VStack(spacing: 6) {
         QuickButton(intent: OpenComposeIntent(), glyph: "redpanda.note", label: "Text note")
-        QuickButton(intent: StartVoiceNoteIntent(), glyph: "redpanda.voice", label: "Voice note")
+        QuickButton(intent: OpenVoiceNoteIntent(), glyph: "redpanda.voice", label: "Voice note")
         QuickButton(intent: OpenBasketIntent(), glyph: "redpanda.basket", label: "Panda's basket")
       }
     }
