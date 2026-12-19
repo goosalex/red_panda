@@ -1,0 +1,40 @@
+# Builds a test APK of the Android app (issue #21) and keeps it as a workflow
+# artifact for 30 days: Actions > "Android test APK" > a run > Artifacts.
+# Signed with a debug key: for sideloading on test phones, not for Google Play.
+name: Android test APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      # arm64 only: every Android 15 phone; a third smaller than the all-ABI APK.
+      - run: flutter build apk --release --target-platform android-arm64
+      - run: mv build/app/outputs/flutter-apk/app-release.apk "red_panda-$(grep '^version:' pubspec.yaml | cut -d' ' -f2 | tr '+' '-')-${GITHUB_SHA::7}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-panda-android-${{ github.sha }}
+          path: red_panda-*.apk
+          retention-days: 30
