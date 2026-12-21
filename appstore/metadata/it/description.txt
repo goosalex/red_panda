@@ -3,7 +3,7 @@ Red Panda è un'app di promemoria e note con un panda che è felice quando porti
 ANNOTA IN UN SECONDO
 • Scrivi o detta una nota: il parlato diventa testo direttamente sul tuo iPhone
 • Pulsanti della schermata di blocco e del Centro di Controllo, tasto Azione, Siri e widget
-• Condividi testo o link da qualsiasi app: ogni riga diventa una voce
+• Condividi testo o link da qualsiasi app: un testo diventa una voce, un elenco puntato una voce per punto
 
 PORTA A TERMINE
 • Spunta, scorri per fissare in cima, rimandare a domani o spostare una scadenza
@@ -19,5 +19,6 @@ SOLO TUO
 • Le tue note restano sul dispositivo, e nel tuo iCloud Drive se attivi la sincronizzazione
 • La tua posizione non lascia mai il tuo iPhone; serve solo al cestino da portare
 • Open source: chiunque può verificare queste promesse
+  https://github.com/goosalex/red_panda
 
 Per iPhone e iPad, in italiano, inglese, francese, tedesco, spagnolo, giapponese e arabo.

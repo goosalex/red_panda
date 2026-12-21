@@ -7,7 +7,7 @@ Usage:
 
 Inputs:  marketing/mascot/red_panda_{happy,sleeping}.png, assets/quick_capture/*.png
 Outputs: marketing/app_store/icon/*.png                       1024x1024, RGB (no alpha)
-         marketing/app_store/banner/*.png                     16:9 event card, 9:16 details
+         marketing/app_store/banner/*.png                     16:9 event card, 9:16 details, product page header
          marketing/app_store/<lang>/<device>/NN_<screen>.png  RGB
 """
 import json
@@ -25,9 +25,11 @@ MASCOT = ROOT / "marketing/mascot"
 QC = ROOT / "assets/quick_capture"
 OUT = ROOT / "marketing/app_store"
 
-# App Store Connect screenshot sizes (portrait). 6.9" is the one iPhone set
-# that is required; 6.5" is kept for older listings. 13" covers all iPads.
+# App Store Connect screenshot sizes (portrait). Since late 2026 the required
+# iPhone set is "iPhone with Dynamic Island (medium display)", 6.1"/6.3";
+# 6.9" and 6.5" are optional. 13" covers all iPads.
 DEVICES = {
+    "iphone_6.3": (1206, 2622),
     "iphone_6.9": (1320, 2868),
     "iphone_6.5": (1284, 2778),
     "ipad_13": (2064, 2752),
@@ -42,7 +44,7 @@ TEXT = {
     "hero": {
         "en": ("Catch every thought", "Quick notes with a cheerful red panda"),
         "fr": ("Notez chaque idée au vol", "Des notes express avec un panda roux tout joyeux"),
-        "de": ("Jeden Gedanken festhalten", "Schnelle Notizen mit einem fröhlichen Roten Panda"),
+        "de": ("Jeden Gedanken festhalten", "Schnelle Notizen mit einem niedlichen Roten Panda"),
         "es": ("Anota cada idea al vuelo", "Notas rápidas con un panda rojo muy alegre"),
         "it": ("Cattura ogni pensiero", "Note veloci con un allegro panda rosso"),
         "ja": ("思いついたら、\nすぐメモ", "ごきげんなレッサーパンダと一緒に"),
@@ -99,6 +101,7 @@ happy = Image.open(MASCOT / "red_panda_happy.png").convert("RGBA")
 happy = happy.crop(happy.getbbox())
 sleeping = Image.open(MASCOT / "red_panda_sleeping.png").convert("RGBA")
 sleeping_wide = Image.open(MASCOT / "red_panda_sleeping_wide.png").convert("RGBA")
+sleeping_center = Image.open(MASCOT / "red_panda_sleeping_wide_center.png").convert("RGBA")
 
 
 # ---------------------------------------------------------------- helpers
@@ -410,14 +413,39 @@ def banner(size):
     return c.convert("RGB")
 
 
+def header(size):
+    """Product page header (App Store Connect > version > Header): the panda in
+    the centre, which stays in view however Apple crops it per device."""
+    w, h = size
+    rng = random.Random(7)
+    c = gradient(size, NIGHT_TOP, NIGHT_BOTTOM)
+    stars(c, rng, int(w / 30), (0, 0, w, h * 0.7))
+    moon(c, (int(w * 0.16), int(h * 0.24)), int(h * 0.07))
+    s = scale_to(sleeping_center, width=w + 20)
+    c.alpha_composite(glow(size, (w // 2, int(h - s.height * 0.5)), int(h * 0.45), (255, 200, 150), 60))
+    c.alpha_composite(s, (int((w - s.width) / 2), h - s.height))
+    return c.convert("RGB")
+
+
+def banners():
+    (OUT / "banner").mkdir(parents=True, exist_ok=True)
+    for size in [(1920, 1080), (3840, 2160), (1080, 1920)]:
+        banner(size).save(OUT / f"banner/sleeping_{size[0]}x{size[1]}.png", optimize=True)
+    for size in [(3840, 1646), (5244, 2950)]:
+        header(size).save(OUT / f"banner/header_{size[0]}x{size[1]}.png", optimize=True)
+    print("banners")
+
+
 # ------------------------------------------------------------------- main
 
 def main():
     work = Path(tempfile.mkdtemp())
     jobs, plan = [], []
+    devices = {d: s for d, s in DEVICES.items()
+               if d in os.environ.get("STORE_DEVICES", ",".join(DEVICES)).split(",")}
     for lang in LANGS:
         rtl = lang == "ar"
-        for dev, size in DEVICES.items():
+        for dev, size in devices.items():
             L = layout(size)
             night = False
             for n, screen in enumerate(SCREENS, 1):
@@ -451,10 +479,7 @@ def main():
     icon_sleeping().save(OUT / "icon/app_icon_sleeping_1024.png")
     print("icons")
 
-    (OUT / "banner").mkdir(parents=True, exist_ok=True)
-    for size in [(1920, 1080), (3840, 2160), (1080, 1920)]:
-        banner(size).save(OUT / f"banner/sleeping_{size[0]}x{size[1]}.png", optimize=True)
-    print("banners")
+    banners()
 
 
 if __name__ == "__main__":
