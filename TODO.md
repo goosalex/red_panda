@@ -104,7 +104,7 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [x] Version 1.0.0 for the first App Store submission; store texts in `appstore/metadata` match what is entered in App Store Connect (share line, repo link under the open-source bullet, French and German review edits)
 - [x] App Store header banner: sleeping panda centred (`marketing/mascot/red_panda_sleeping_wide_center.png`); German hero subline "niedlichen"
 - [ ] App Store Connect: contact info, App Privacy questionnaire, age rating, content rights, price and availability, DSA trader status
-- [ ] Add a LICENSE file so "open source" in the description holds
+- [x] MIT LICENSE, so "open source" in the description holds
 
 ## 0.9.1
 
