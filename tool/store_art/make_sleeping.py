@@ -249,6 +249,8 @@ def main():
     render()
     # wide scene for banners: bed right of centre, blanket across the width
     render(W=1900, x0=760, out=OUT.with_name("red_panda_sleeping_wide.png"))
+    # centred wide scene for the product page header (cropped differently per device)
+    render(W=2600, x0=788, out=OUT.with_name("red_panda_sleeping_wide_center.png"))
 
 
 if __name__ == "__main__":

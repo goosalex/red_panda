@@ -99,6 +99,13 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [ ] Re-record the walkthroughs whenever a language is added or iOS renames a Settings screen (lib/l10n/README.md)
 - [ ] The simulator's Action Button carousel has fewer pages than an iPhone; the walkthrough says to keep swiping
 
+## 1.0.0
+
+- [x] Version 1.0.0 for the first App Store submission; store texts in `appstore/metadata` match what is entered in App Store Connect (share line, repo link under the open-source bullet, French and German review edits)
+- [x] App Store header banner: sleeping panda centred (`marketing/mascot/red_panda_sleeping_wide_center.png`); German hero subline "niedlichen"
+- [ ] App Store Connect: contact info, App Privacy questionnaire, age rating, content rights, price and availability, DSA trader status
+- [ ] Add a LICENSE file so "open source" in the description holds
+
 ## 0.9.1
 
 - [x] iOS 26: the Voice note control on the Lock Screen did nothing (no error, no Live Activity). The control and the Home Screen widget button now run OpenVoiceNoteIntent, which opens the app (`supportedModes` `.foreground(.immediate)`) and records there. StartVoiceNoteIntent (background recording) stays for Siri and Shortcuts (#18)

@@ -5,7 +5,8 @@
 - `app_store/icon/`: 1024×1024 App Store icon candidates (RGB, no alpha).
 - `app_store/banner/`: sleeping-panda banners without text for in-app events: 1920×1080 event card, 3840×2160, 1080×1920 details page (not committed).
 - `app_store/<lang>/<device>/NN_<screen>.png`: screenshots for App Store Connect (not committed, about 120 MB: rebuild them).
-  - `iphone_6.9`: 1320×2868 (required iPhone set)
+  - `iphone_6.3`: 1206×2622 (the required iPhone set: Dynamic Island, medium display)
+  - `iphone_6.9`: 1320×2868
   - `iphone_6.5`: 1284×2778
   - `ipad_13`: 2064×2752 (no Action Button on the iPad slides)
 

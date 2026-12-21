@@ -19,6 +19,17 @@ class NewsEntry {
 }
 
 const news = [
+  NewsEntry('1.0.0', 23, [
+    {
+      'en': 'Red Panda 1.0: ready for the App Store',
+      'fr': "Red Panda 1.0 : prêt pour l'App Store",
+      'de': 'Red Panda 1.0: bereit für den App Store',
+      'es': 'Red Panda 1.0: lista para el App Store',
+      'it': "Red Panda 1.0: pronta per l'App Store",
+      'ja': 'Red Panda 1.0：App Store に登場する準備ができました',
+      'ar': 'Red Panda 1.0: جاهز للـ App Store',
+    },
+  ]),
   NewsEntry('0.9.1', 19, [
     {
       'en': 'Fix: the Voice note button on the Lock Screen did nothing. It now opens Red Panda and starts recording',
