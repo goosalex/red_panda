@@ -12,8 +12,7 @@ The repository stays public, so anyone can check it.
 
 - [ ] **GitHub Pages**: repository Settings > Pages > Deploy from a branch > `main`, folder `/docs`.
       The privacy and support links (`https://goosalex.github.io/red_panda/<lang>/privacy/`) only work after this.
-- [ ] **Licence**: the repository has no LICENSE file yet, so legally it is "source available", not open
-      source. Pick one (for example MIT, Apache-2.0 or GPL-3.0) to make the open-source promise binding.
+- [x] **Licence**: MIT (`LICENSE`), so the open-source promise in the description is binding.
 - [ ] **EU trader status** (Business > Agreements, or App Information): Digital Services Act. Mas Datos GmbH
       is a company, so it is a trader; Apple then shows its address, phone and email on the EU App Store.
       Without an answer the app is not offered in the EU.
