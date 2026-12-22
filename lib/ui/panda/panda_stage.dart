@@ -10,7 +10,9 @@
 /// a pose with real artwork (e.g. NovelAI renders) add either
 ///   * `assets/panda/<pose>.png` (single still), or
 ///   * `assets/panda/<pose>_0.png`, `<pose>_1.png`, … (frames, played at
-///     [artFps] in a loop),
+///     [artFps]: in a loop, except `excited`, which plays once per
+///     celebration and then holds its last frame; make them from a
+///     blue-screen video with `tool/panda_art/key_video.py`),
 /// where `<pose>` is a [PandaPose] name (`sleeping`, `curious`, `excited`,
 /// `sad`), and list `assets/panda/` under `flutter: assets:` in pubspec.yaml.
 /// Images should be square with a transparent background and the panda
@@ -29,7 +31,7 @@ import 'panda_painter.dart';
 export 'panda_painter.dart' show PandaPose, PandaPainter;
 
 /// Frame rate for image-frame poses (`assets/panda/<pose>_N.png`).
-const artFps = 8;
+const artFps = 24;
 
 class PandaStageController extends ChangeNotifier {
   PandaPose _idle = PandaPose.sleeping;
@@ -127,6 +129,9 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
   late final AnimationController _hello =
       AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
 
+  /// Playhead of the `excited` frames: 0..1 over the clip, once per celebration.
+  late final AnimationController _clip = AnimationController(vsync: this);
+
   final _tilt = ValueNotifier<Offset>(Offset.zero);
   StreamSubscription<Offset>? _tiltSub;
   final _timers = <Timer>[];
@@ -146,8 +151,28 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
       if (s == AnimationStatus.completed && _greeting) setState(() => _greeting = false);
     });
     _loadArt.then((art) {
-      if (mounted && art.isNotEmpty) setState(() => _art = art);
+      if (!mounted || art.isEmpty) return;
+      setState(() => _art = art);
+      _clip.duration = _clipLength;
+      // Decode frame sequences up front, or the first run stutters.
+      for (final frames in art.values) {
+        if (frames.length < 2) continue;
+        for (final f in frames) {
+          precacheImage(AssetImage(f), context);
+        }
+      }
     });
+  }
+
+  /// Frames of the celebration clip, if there is one.
+  List<String> get _cheerFrames {
+    final f = _art[PandaPose.excited];
+    return f != null && f.length > 1 ? f : const [];
+  }
+
+  Duration? get _clipLength {
+    final n = _cheerFrames.length;
+    return n == 0 ? null : Duration(milliseconds: (n * 1000 / artFps).round());
   }
 
   @override
@@ -182,6 +207,7 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
     _height.dispose();
     _burst.dispose();
     _hello.dispose();
+    _clip.dispose();
     super.dispose();
   }
 
@@ -254,6 +280,7 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
     void standUp() {
       _setAction(PandaPose.excited);
       _burst.forward(from: 0);
+      if (_clip.duration != null) _clip.forward(from: 0);
     }
 
     if (_action == PandaPose.excited) {
@@ -263,7 +290,12 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
       _later(_sitUp, standUp);
     }
 
-    _later(_hold, () {
+    // A celebration clip is played to its end before he sits back down.
+    final clip = _clipLength;
+    final hold = clip == null || clip + _sitUp + const Duration(milliseconds: 150) < _hold
+        ? _hold
+        : clip + _sitUp + const Duration(milliseconds: 150);
+    _later(hold, () {
       // Sit back down (briefly, when going back to sleep) while shrinking.
       final sleepy = widget.controller.idlePose == PandaPose.sleeping;
       _setAction(sleepy ? PandaPose.curious : null);
@@ -331,13 +363,19 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
   Widget _figure(PandaPose pose, double dim) {
     return AnimatedBuilder(
       key: ValueKey(pose),
-      animation: Listenable.merge([_loop, _tilt, _burst, _hello]),
+      animation: Listenable.merge([_loop, _tilt, _burst, _hello, _clip]),
       builder: (context, _) {
         final phase = _loop.value;
         final frames = _art[pose];
         Widget art;
         if (frames != null && frames.isNotEmpty) {
-          final i = (phase * _loopPeriod.inMilliseconds / 1000 * artFps).floor() % frames.length;
+          final int i;
+          if (pose == PandaPose.excited && frames.length > 1) {
+            // Once per celebration; the first frame is the still for Reduce Motion.
+            i = _reduceMotion ? 0 : (_clip.value * frames.length).floor().clamp(0, frames.length - 1);
+          } else {
+            i = (phase * _loopPeriod.inMilliseconds / 1000 * artFps).floor() % frames.length;
+          }
           art = Image.asset(frames[i], fit: BoxFit.contain, alignment: Alignment.bottomCenter, gaplessPlayback: true);
         } else {
           art = CustomPaint(
@@ -353,7 +391,8 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
 
         // Big jump as he stands up, and the greeting wiggle.
         var dy = 0.0;
-        if (pose == PandaPose.excited && _burst.isAnimating) {
+        // A celebration clip brings its own hop.
+        if (pose == PandaPose.excited && _burst.isAnimating && _cheerFrames.isEmpty) {
           final j = (_burst.value / 0.4).clamp(0.0, 1.0);
           dy = -math.sin(j * math.pi) * dim * 0.08;
         }

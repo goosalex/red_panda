@@ -99,6 +99,14 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [ ] Re-record the walkthroughs whenever a language is added or iOS renames a Settings screen (lib/l10n/README.md)
 - [ ] The simulator's Action Button carousel has fewer pages than an iPhone; the walkthrough says to keep swiping
 
+## Cheer clip (test, branch feature/panda-cheer-clip)
+
+- [x] The celebration plays real artwork: 45 transparent frames in `assets/panda/excited_N.png`, once per celebration at 24 fps, last frame held; Reduce Motion shows the first frame
+- [x] Pipeline: `tool/panda_art/make_start_frame.py` puts the mascot on plain blue (green would key out his eyes and the yellow tail band), an image-to-video service animates it, `tool/panda_art/key_video.py` cuts the blue and writes the frames. Source take in `marketing/mascot/video/`
+- [ ] Take 1 is a test only: 512 x 928 source, the face smears during the hops and he does not end in the start pose. Re-roll in the highest quality, square, gentler hop, start frame as first and last frame
+- [ ] Sleeping, curious and sad are still the vector painter, so the art style jumps when he stands up
+- [ ] 45 PNG frames add about 5.5 MB to the app; pack them (animated WebP) before a release
+
 ## 1.0.0
 
 - [x] Version 1.0.0 for the first App Store submission; store texts in `appstore/metadata` match what is entered in App Store Connect (share line, repo link under the open-source bullet, French and German review edits)
