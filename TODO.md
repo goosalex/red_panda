@@ -54,6 +54,7 @@ Everything below shipped in v0.2 as placeholder-art versions; the panda art is t
 - [x] Default panda sleeps curled up like a foxy bun, nose in the tail
 - [x] While typing, the tail forms a question mark and the pointy ears focus on the user (wiggle with the motion sensor)
 - [x] When an item is checked, the happy panda jumps up in the signature and celebrates
+  - Cheer animation: image-to-video clips with the backdrop keyed out: the sleeping panda wakes up (`assets/panda/wake.webp`), then cheers (`cheer.webp`); the drawn pose stays as the fallback and for reduced motion
 
 ## Lock screen
 
