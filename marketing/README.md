@@ -2,6 +2,7 @@
 
 - `mascot/red_panda_happy.png`: the mascot (transparent).
 - `mascot/red_panda_sleeping.png`, `red_panda_sleeping_wide.png`: sleeping variant (and a wide one for banners), made from it by `tool/store_art/make_sleeping.py`.
+- `mascot/red_panda_cheer.mp4`, `red_panda_wake.mp4`: the mascot cheering, and falling asleep (used backwards as the wake-up), on a plain blue backdrop (image-to-video, both from the same first frame). `python tool/panda_art/make_cheer.py` (needs numpy, pillow, opencv-python) keys the backdrop out and writes the in-app clips `assets/panda/cheer.webp` and `wake.webp`.
 - `app_store/icon/`: 1024×1024 App Store icon candidates (RGB, no alpha).
 - `app_store/banner/`: sleeping-panda banners without text for in-app events: 1920×1080 event card, 3840×2160, 1080×1920 details page (not committed).
 - `app_store/<lang>/<device>/NN_<screen>.png`: screenshots for App Store Connect (not committed, about 120 MB: rebuild them).

@@ -3,8 +3,15 @@
 /// [PandaStage] is a full-width box whose height animates: at rest it is
 /// [PandaStage.restingHeight]; on [PandaStageController.celebrate] it grows to
 /// [PandaStage.celebrationHeight] (pushing the list below it down), the panda
-/// stands up into its excited pose with a hop and a star burst, holds, then
-/// the stage shrinks back and the panda returns to its idle pose.
+/// cheers, then the stage shrinks back and the panda returns to its idle pose.
+/// The cheer is the clip [PandaStage.cheerAsset] (an animated WebP with a
+/// transparent background, made by `tool/panda_art/make_cheer.py`), played
+/// once per celebration; the stage stays tall for as long as it runs and for
+/// [pandaCheerLinger] on its last frame. A sleeping panda first wakes up with
+/// [PandaStage.wakeAsset], which ends on the frame the cheer starts with;
+/// further celebrations before the stage has shrunk back replay the cheer only.
+/// Without the clip (or with reduced motion) the panda stands up into its
+/// drawn excited pose with a hop and a star burst instead.
 ///
 /// Art: the panda is drawn by [PandaPainter] (vector placeholder). To replace
 /// a pose with real artwork (e.g. NovelAI renders) add either
@@ -24,9 +31,23 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'panda_clip.dart';
 import 'panda_painter.dart';
 
+export 'panda_clip.dart' show PandaClip;
 export 'panda_painter.dart' show PandaPose, PandaPainter;
+
+/// The celebration clip (see `tool/panda_art/make_cheer.py`).
+const pandaCheerAsset = 'assets/panda/cheer.webp';
+
+/// Asleep to the first frame of [pandaCheerAsset]; played before it when the
+/// panda was sleeping.
+const pandaWakeAsset = 'assets/panda/wake.webp';
+
+/// How long the panda stays standing on the cheer's last frame before the
+/// stage shrinks back. Ticking off another item in that time (or earlier)
+/// plays the cheer again, without the wake-up.
+const pandaCheerLinger = Duration(milliseconds: 1500);
 
 /// Frame rate for image-frame poses (`assets/panda/<pose>_N.png`).
 const artFps = 8;
@@ -78,6 +99,8 @@ class PandaStage extends StatefulWidget {
     required this.controller,
     this.restingHeight = 150,
     this.celebrationHeight = 320,
+    this.cheerAsset = pandaCheerAsset,
+    this.wakeAsset = pandaWakeAsset,
     this.tilt,
     this.background,
     this.foreground,
@@ -91,6 +114,14 @@ class PandaStage extends StatefulWidget {
 
   /// The stage grows to this height while celebrating.
   final double celebrationHeight;
+
+  /// Animated WebP played once when celebrating; null (or an asset that is
+  /// not bundled) for the drawn excited pose.
+  final String? cheerAsset;
+
+  /// Animated WebP played before [cheerAsset] when the panda was sleeping;
+  /// null (or an asset that is not bundled) to start with the cheer.
+  final String? wakeAsset;
 
   /// Motion-sensor tilt, roughly -1..1 per axis; ears follow it while curious.
   final Stream<Offset>? tilt;
@@ -136,6 +167,11 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
   bool _greeting = false;
   bool _reduceMotion = false;
   Map<PandaPose, List<String>> _art = const {};
+  PandaClipData? _cheer;
+  PandaClipData? _wake;
+  List<PandaClipData> _cheerClips = const []; // what this celebration plays
+  int _cheerRun = 0; // a new clip widget (playing from the start) per celebration
+  bool _cheering = false;
 
   @override
   void initState() {
@@ -148,6 +184,24 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
     _loadArt.then((art) {
       if (mounted && art.isNotEmpty) setState(() => _art = art);
     });
+    _loadCheer();
+  }
+
+  void _loadCheer() {
+    final cheer = widget.cheerAsset;
+    final wake = widget.wakeAsset;
+    _cheer = null;
+    _wake = null;
+    if (cheer != null) {
+      PandaClipData.load(cheer).then((clip) {
+        if (mounted && widget.cheerAsset == cheer) _cheer = clip;
+      });
+    }
+    if (wake != null) {
+      PandaClipData.load(wake).then((clip) {
+        if (mounted && widget.wakeAsset == wake) _wake = clip;
+      });
+    }
   }
 
   @override
@@ -170,6 +224,7 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
       _attach(widget.controller);
     }
     if (old.tilt != widget.tilt) _listenTilt();
+    if (old.cheerAsset != widget.cheerAsset || old.wakeAsset != widget.wakeAsset) _loadCheer();
   }
 
   @override
@@ -240,6 +295,7 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
     _greeting = false;
     _setCelebrating(true);
     if (_reduceMotion) {
+      _cheering = false;
       _setAction(PandaPose.excited);
       _later(const Duration(milliseconds: 1500), () {
         _setAction(null);
@@ -250,6 +306,31 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
 
     final grow = (450 * (1 - _height.value)).round().clamp(1, 450);
     _height.animateTo(1, duration: Duration(milliseconds: grow), curve: Curves.easeOutCubic);
+
+    final cheer = _cheer;
+    if (cheer != null) {
+      // The clip brings its own jump and stars, and ends standing still.
+      // From sleep the panda wakes up first; ticking again mid-celebration
+      // goes straight back to the cheer.
+      final wake = _pose == PandaPose.sleeping ? _wake : null;
+      final clips = [?wake, cheer];
+      setState(() {
+        _cheering = true;
+        _cheerClips = clips;
+        _cheerRun++;
+        _action = PandaPose.excited;
+      });
+      _later(clips.fold(pandaCheerLinger, (d, c) => d + c.duration), () {
+        setState(() {
+          _cheering = false;
+          _action = null;
+        });
+        _height.animateTo(0, duration: _shrink, curve: Curves.easeInOutCubic);
+        _later(_shrink, () => _setCelebrating(false));
+      });
+      return;
+    }
+    _cheering = false;
 
     void standUp() {
       _setAction(PandaPose.excited);
@@ -329,6 +410,19 @@ class _PandaStageState extends State<PandaStage> with TickerProviderStateMixin {
   }
 
   Widget _figure(PandaPose pose, double dim) {
+    final cheer = _cheer;
+    if (_cheering && cheer != null && pose == PandaPose.excited) {
+      return PandaClip(
+        key: ValueKey('cheer$_cheerRun'),
+        clips: _cheerClips,
+        // Fall back to the drawn pose for the rest of this celebration and for later ones.
+        onError: () => setState(() {
+          _cheer = null;
+          _wake = null;
+          _cheering = false;
+        }),
+      );
+    }
     return AnimatedBuilder(
       key: ValueKey(pose),
       animation: Listenable.merge([_loop, _tilt, _burst, _hello]),
